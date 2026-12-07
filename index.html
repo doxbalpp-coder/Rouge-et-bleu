@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rouge &amp; Bleu - Fanzine</title>
+<meta name="theme-color" content="#001a33">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rouge & Bleu">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#f3f5f9;--fg:#0b1a2e;--mut:#55627a;--card:#fff;--line:#d9dfea;--blue:#004170;--navy:#001a33;--red:#da291c;--hl:#e4edf8;
@@ -423,6 +429,13 @@ function setTheme(t,save){if(TH.indexOf(t)<0)t="light";document.documentElement.
 var t0="";try{t0=localStorage.getItem("psgtheme")||""}catch(e){}
 setTheme(t0||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),false);
 $("theme").onchange=function(){setTheme(this.value,true)};
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./service-worker.js').catch(function (err) { console.warn('Service worker:', err); });
+  });
+}
 </script>
 </body>
 </html>
