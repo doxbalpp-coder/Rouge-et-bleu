@@ -162,6 +162,7 @@ button.back:hover{background:var(--hl);color:var(--fg)}
   gtag('js', new Date());
   gtag('config', 'G-BLC08E6L91');
 </script>
+<link rel="manifest" href="manifest.json">
 </head>
 <body>
 <header>
@@ -639,6 +640,13 @@ document.getElementById("feedback-form").addEventListener("submit", async functi
     document.getElementById("feedback-form").reset();
   }
 });
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js');
+  });
+}
 </script>
 </body>
 </html>
