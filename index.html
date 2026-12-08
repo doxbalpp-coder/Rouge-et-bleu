@@ -153,6 +153,16 @@ button.back{background:transparent;color:var(--fg);box-shadow:none;font:600 14px
 button.back:hover{background:var(--hl);color:var(--fg)}
 .sty.on{background:var(--blue);color:#fff}
 #gz select{width:100%;font:600 16px "Work Sans",system-ui,sans-serif;padding:9px;border:3px solid var(--ink);border-radius:0;background:var(--card);color:var(--fg)}
+.bench{position:absolute;right:3.5%;bottom:3.5%;width:34%;background:rgba(0,26,51,.85);border:1px solid #fff;color:#fff;font:600 9px/1.25 "Work Sans",system-ui,sans-serif;padding:4px 5px;z-index:2}
+.pitch{aspect-ratio:3/4.4}
+.bench b{display:block;font:400 12px Anton,Impact,sans-serif;letter-spacing:.5px;margin-bottom:1px}
+.lu{display:flex;gap:8px;align-items:stretch;margin:10px 0}
+.bnc{flex:0 0 29%;border:3px solid var(--ink);background:var(--card);padding:6px 7px}
+.bnc b{display:block;font:400 17px Anton,Impact,sans-serif;margin-bottom:6px;color:var(--red)}
+.bnc span{display:block;font:600 12px/1.7 "Work Sans",system-ui,sans-serif;border-bottom:1px dashed var(--line)}
+.lu .pitch{flex:1;min-width:0;margin:0;max-width:none;aspect-ratio:auto;min-height:440px}
+.lu .pl{width:46px;font-size:9px}
+.lu .pl i{width:26px;height:26px;font-size:12px}
 </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BLC08E6L91"></script>
@@ -182,20 +192,12 @@ button.back:hover{background:var(--hl);color:var(--fg)}
 <p id="nm">Prochain match : Aston Villa – PSG, Ligue des champions</p>
 <div class="cd" id="cd"></div>
 </div>
-<div class="card"><h3>Le groupe pour Aston Villa</h3>
-<p class="mut" style="margin:0 0 8px">22 joueurs convoqués par Luis Enrique pour Villa Park, mardi 8 décembre à 21h.</p>
-<div class="row"><div><b>Gardiens</b><br><em>Chevalier, Safonov, Bar</em></div></div>
-<div class="row"><div><b>Défenseurs</b><br><em>Hakimi, Beraldo, Marquinhos, Zabarnyi, Pacho, Digne, L. Hernández, Mendes, Boly</em></div></div>
-<div class="row"><div><b>Milieux</b><br><em>Vitinha, Mayulu, Dro Fernández, Zaïre-Emery, J. Neves</em></div></div>
-<div class="row"><div><b>Attaquants</b><br><em>F. Torres, Dembélé, Akliouche, Godts, Ndjantou</em></div></div>
-<div class="row"><div><b style="color:var(--red)">Absents</b><br><em>Kvaratskhelia et Doué (ligament croisé), Fabián Ruiz (gêne à la cuisse gauche) et Longoni (cuisse).</em></div></div>
-</div>
-<div class="card"><h3>La composition probable ce soir</h3>
-<p class="mut" style="margin:0">Aston Villa – PSG, 21h, Villa Park · 4-3-3</p>
-<div class="pitch" id="pitch"></div>
-<p style="margin:0 0 8px"><b>Alternatives citées :</b> Godts à la place d’Akliouche (selon Le Parisien), Zabarnyi dans l’axe, Ferran Torres sur le banc.</p>
-<p style="margin:0 0 8px"><b>Aston Villa (4-2-3-1) :</b> Suzuki – Cash, Lindelöf, Torres, Maatsen – Gomes, Kamara – McGinn, Manzambi, Mbaye – Jackson.</p>
-<p class="mut" style="margin:0">Sources : L’Équipe, relayée par Canal Supporters, et Foot Mercato, le 8 décembre. Composition probable, pas officielle.</p></div>
+<div class="card"><h3>La composition officielle</h3>
+<p class="mut" style="margin:0">Aston Villa – PSG, ce soir à 21h, Villa Park · 4-3-3</p>
+<div class="lu"><div class="bnc" id="bnc"></div><div class="pitch" id="pitch"></div></div>
+<p style="margin:0 0 8px"><b>Aston Villa (4-2-3-1) :</b> Suzuki – Harwood-Bellis, Lindelöf, P. Torres, Maatsen – Goretzka, Kamara – Mbaye, McGinn (cap.), Manzambi – Jackson.</p>
+<p style="margin:0 0 8px"><b>Absents côté PSG :</b> Kvaratskhelia, Doué, Fabián Ruiz et Longoni.</p>
+<p class="mut" style="margin:0">Sources : feuille de match publiée par Canal Supporters, et VIPSG, le 8 décembre 2026.</p></div>
 <div class="g2">
 <div class="card"><div class="big">1<sup>er</sup></div>Ligue 1, 32 points après 13 journées</div>
 <div class="card"><div class="big">2<sup>e</sup></div>Ligue des champions, 13 points après 5 matchs</div>
@@ -597,10 +599,11 @@ function setTheme(t,save){if(TH.indexOf(t)<0)t="light";document.documentElement.
 var t0="";try{t0=localStorage.getItem("psgtheme")||""}catch(e){}
 setTheme(t0||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),false);
 $("theme").onchange=function(){setTheme(this.value,true)};
-var XI=[["Safonov",39,50,89],["Hakimi",2,87,70],["Marquinhos (cap.)",5,63,74],["Pacho",51,37,74],["Mendes",25,13,70],["Zaïre-Emery",33,75,48],["Vitinha",17,50,55],["Neves",87,25,48],["Akliouche",11,80,20],["Mayulu",24,50,14],["Dembélé",10,20,20]];
+var XI=[["Safonov",39,50,90],["Hakimi (c)",2,83,67],["Zabarnyi",6,61,71],["Pacho",51,39,71],["Mendes",25,17,67],["Zaïre-Emery",33,75,46],["Vitinha",17,50,53],["Neves",87,24,46],["Akliouche",11,78,19],["Mayulu",24,50,13],["Dembélé",10,22,19]];
 $("pitch").innerHTML='<div class="bx" style="left:27%;right:27%;bottom:3%;height:14%"></div><div class="bx" style="left:27%;right:27%;top:3%;height:14%"></div>'+XI.map(function(p){return '<div class="pl" style="left:'+p[2]+'%;top:'+p[3]+'%"><i>'+p[1]+'</i>'+p[0]+'</div>'}).join("");
+$("bnc").innerHTML='<b>Remplaçants</b>'+["Chevalier","Bar","Beraldo","Marquinhos","F. Torres","Digne","L. Hernandez","Godts","Dro Fernandez","Boly","Ndjantou"].map(function(n){return '<span>'+n+'</span>'}).join("");
 </script>
-<!-- Formulaire de retours Rouge & Bleu -->
+  <!-- Formulaire de retours Rouge & Bleu -->
 <section id="retours" style="padding:25px;margin:20px auto;max-width:600px;background:var(--card);border-radius:12px">
   <h2>Donnez votre avis sur Rouge & Bleu</h2>
   <p>Une suggestion ou une remarque ? Envoyez-nous votre message en privé.</p>
@@ -620,21 +623,16 @@ const supabaseClient = window.supabase.createClient(
 
 document.getElementById("feedback-form").addEventListener("submit", async function(e) {
   e.preventDefault();
-
   const pseudo = document.getElementById("feedback-pseudo").value.trim();
   const message = document.getElementById("feedback-message").value.trim();
   const status = document.getElementById("feedback-status");
-
   if (!message) return;
-
   status.textContent = "Envoi en cours...";
-
-  const { error } = await supabaseClient
-    .from("messages")
-    .insert([{ pseudo: pseudo || null, message }]);
-
+  const { error } = await supabaseClient.from("messages").insert([
+    { pseudo: pseudo || null, message }
+  ]);
   if (error) {
-   status.textContent = "Erreur : " + error.message; 
+    status.textContent = "Erreur : " + error.message;
   } else {
     status.textContent = "Merci ! Votre avis a bien été envoyé.";
     document.getElementById("feedback-form").reset();
