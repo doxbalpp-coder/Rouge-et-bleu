@@ -591,5 +591,46 @@ $("theme").onchange=function(){setTheme(this.value,true)};
 var XI=[["Safonov",39,50,89],["Hakimi",2,87,70],["Marquinhos (cap.)",5,63,74],["Pacho",51,37,74],["Mendes",25,13,70],["Zaïre-Emery",33,75,48],["Vitinha",17,50,55],["Neves",87,25,48],["Akliouche",11,80,20],["Mayulu",24,50,14],["Dembélé",10,20,20]];
 $("pitch").innerHTML='<div class="bx" style="left:27%;right:27%;bottom:3%;height:14%"></div><div class="bx" style="left:27%;right:27%;top:3%;height:14%"></div>'+XI.map(function(p){return '<div class="pl" style="left:'+p[2]+'%;top:'+p[3]+'%"><i>'+p[1]+'</i>'+p[0]+'</div>'}).join("");
 </script>
+<!-- Formulaire de retours Rouge & Bleu -->
+<section id="retours" style="padding:25px;margin:20px auto;max-width:600px;background:var(--card);border-radius:12px">
+  <h2>Donnez votre avis sur Rouge & Bleu</h2>
+  <p>Une suggestion ou une remarque ? Envoyez-nous votre message en privé.</p>
+  <form id="feedback-form">
+    <input id="feedback-pseudo" type="text" placeholder="Votre pseudo (facultatif)" maxlength="50" style="width:100%;padding:12px;margin:8px 0">
+    <textarea id="feedback-message" placeholder="Votre message..." maxlength="2000" required style="width:100%;padding:12px;margin:8px 0;min-height:110px"></textarea>
+    <button type="submit">Envoyer mon avis</button>
+    <p id="feedback-status" aria-live="polite"></p>
+  </form>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabaseClient = window.supabase.createClient(
+  "https://znnyyxytgqulqmakqpop.supabase.co",
+  "sb_publishable_o6-zL98DooeBWx_znXecyg_d4W0liqz"
+);
+
+document.getElementById("feedback-form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const pseudo = document.getElementById("feedback-pseudo").value.trim();
+  const message = document.getElementById("feedback-message").value.trim();
+  const status = document.getElementById("feedback-status");
+
+  if (!message) return;
+
+  status.textContent = "Envoi en cours...";
+
+  const { error } = await supabaseClient
+    .from("messages")
+    .insert([{ pseudo: pseudo || null, message }]);
+
+  if (error) {
+   status.textContent = "Erreur : " + error.message; 
+  } else {
+    status.textContent = "Merci ! Votre avis a bien été envoyé.";
+    document.getElementById("feedback-form").reset();
+  }
+});
+</script>
 </body>
 </html>
