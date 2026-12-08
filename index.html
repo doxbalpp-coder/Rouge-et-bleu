@@ -479,7 +479,7 @@ document.getElementById("feedback-form").addEventListener("submit", async functi
     .insert([{ pseudo: pseudo || null, message }]);
 
   if (error) {
-    status.textContent = "Erreur lors de l'envoi. Réessayez.";
+   status.textContent = "Erreur : " + error.message; 
   } else {
     status.textContent = "Merci ! Votre avis a bien été envoyé.";
     document.getElementById("feedback-form").reset();
