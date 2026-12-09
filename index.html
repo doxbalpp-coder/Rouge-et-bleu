@@ -740,44 +740,45 @@ b.querySelectorAll(".pro").forEach(function(x){x.oninput=function(){PRS.op[+x.da
 $("pr-go").onclick=prSave}
 async function prSave(){
 var m=$("pr-msg");
+
 if(!prOpen()){
 m.textContent="Les pronostics sont fermés.";
 return;
 }
-if(!PDB||!PID){
-m.textContent="L'enregistrement n'est pas disponible.";
+
+if(!window.supabaseClient){
+m.textContent="Connexion à la base de données indisponible.";
 return;
 }
+
 var sc=[],op=[],i;
+
 if(PRS.m===1){
 for(i=0;i<PRS.a;i++)sc.push(PRS.sc[i]||"");
 for(i=0;i<PRS.b;i++)op.push((PRS.op[i]||"").slice(0,24));
 }
+
 var nm=(PRS.nm||NAME||"Anonyme").trim().slice(0,16)||"Anonyme";
-var g={};
-g[MID]={a:PRS.a,b:PRS.b,m:PRS.m,sc:sc,op:op,t:Date.now()};
-try{
-await PDB.doc("pronos/"+PID).set({name:nm,g:g,t:Date.now()});
+
 try{
 var resultat=await window.supabaseClient
 .from("pronostics")
 .insert([{
-"pseudo":nm,
+pseudo:nm,
 score_psg:PRS.a,
 score_adversaire:PRS.b,
 buteurs:JSON.stringify({psg:sc,paris_fc:op})
 }]);
+
 if(resultat.error)throw resultat.error;
+
 m.textContent="Ton pronostic est enregistré : PSG "+PRS.a+" – "+PRS.b+" Paris FC.";
-}catch(e){
-console.error(e);
-m.textContent="Pronostic enregistré dans le classement, mais copie privée indisponible.";
-}
+
 }catch(e){
 console.error(e);
 m.textContent="Enregistrement impossible pour le moment.";
 }
-}  
+}
 function prRes(){var o=$("pr-res");o.textContent="";if(!PDB||!PID){o.textContent="Les pronostics des supporters ne sont pas disponibles pour le moment.";return}
 var n=0,sc={},w=0,d=0,l=0,bt={};
 PR.forEach(function(x){if(!x||typeof x.a!=="number"||typeof x.b!=="number"||x.a<0||x.a>9||x.b<0||x.b>9)return;n++;var k=x.a+"-"+x.b;sc[k]=(sc[k]||0)+1;if(x.a>x.b)w++;else if(x.a===x.b)d++;else l++;(Array.isArray(x.sc)?x.sc:[]).forEach(function(s){if(typeof s==="string"&&(ho(NMS,s)||s==="Contre son camp"))bt[s]=(bt[s]||0)+1})});
