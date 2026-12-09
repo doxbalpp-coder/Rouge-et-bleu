@@ -480,7 +480,7 @@ window.supabaseClient = window.supabase.createClient(
     <input type="text" id="feedback-pseudo" placeholder="Ton pseudo">
 
     <label for="feedback-message">Ton message</label>
-    <textarea id="feedback-message" placeholder="Écris ton avis ici..." required></textarea>
+    <textarea id="feedback-message" placeholder="Écris ton avis ici..." required rows="6" style="width:100%; min-height:150px; padding:12px; box-sizing:border-box;"></textarea>
 
     <button type="submit">Envoyer mon avis</button>
     <p id="feedback-status"></p>
