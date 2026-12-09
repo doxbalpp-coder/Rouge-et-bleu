@@ -195,25 +195,6 @@ header .pdp{position:absolute;top:7px;right:8px;width:82px;height:auto;color:var
 #pr-box select,#pr-box input,#sd-form{width:100%;font:600 15px "Work Sans",system-ui,sans-serif;padding:8px;border:3px solid var(--ink);border-radius:0;background:var(--card);color:var(--fg);margin:4px 0}
 #pr-box label{display:block;font-weight:600}
 </style>
-<!-- GOOGLE ANALYTICS -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BLC08E6L91"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-BLC08E6L91');
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<!-- INITIALISATION SUPABASE -->
-<script>
-window.SUPABASE_URL = "https://znnyyxytgqulqmakqpop.supabase.co";
-window.SUPABASE_KEY = "sb_publishable_o6-zL98DooeBWx_znXecyg_d4W0liqz";
-
-window.supabaseClient = window.supabase.createClient(
-  window.SUPABASE_URL,
-  window.SUPABASE_KEY
-);
-</script>
 </head>
 <body>
 <header>
@@ -474,22 +455,6 @@ window.supabaseClient = window.supabase.createClient(
 <div class="card" id="gz"></div>
 </section>
 
-<!-- RUBRIQUE VOS RETOURS -->
-<section id="retours">
-  <h2>Vos retours</h2>
-  <p>Une suggestion ou un avis sur le site ? Envoie-moi ton message !</p>
-
-  <form id="feedback-form">
-    <label for="feedback-pseudo">Ton pseudo (facultatif)</label>
-    <input type="text" id="feedback-pseudo" placeholder="Ton pseudo">
-
-    <label for="feedback-message">Ton message</label>
-    <textarea id="feedback-message" placeholder="Écris ton avis ici..." required rows="6" style="width:100%; min-height:150px; padding:12px; box-sizing:border-box;"></textarea>
-
-    <button type="submit">Envoyer mon avis</button>
-    <p id="feedback-status"></p>
-  </form>
-</section>
 </main>
 <script>
 var P=[["accueil","Accueil"],["matchs","Matchs"],["classements","Classements"],["effectif","Effectif"],["mercato","Mercato"],["palmares","Palmarès"],["jeunes","Jeunes"],["histoire","Histoire"],["legendes","Légendes"],["jeux","Jeux"],["sondage","Sondage"],["pronos","Pronostics"],["billets","Places"],["maillots","Maillots"]];
@@ -734,12 +699,12 @@ addT(o,n+" composition"+(n>1?"s":"")+" enregistrée"+(n>1?"s":""));
 addT(o,"Dispositifs les plus choisis");topK(f,3).forEach(function(k){addRow(o,k,Math.round(f[k]*100/n)+" %")});
 addT(o,"Les joueurs les plus choisis");topK(p,11).forEach(function(k){addRow(o,k,Math.round(p[k]*100/n)+" %")})}
 var PFC=["Pablo Pagis","Moses Simon","Ilan Kebbal","Luca Koleosho","Jonathan Ikoné","Lassine Sinayoko","Jean-Philippe Krasso","Omar Sissoko","Maxime Lopez","Pierre Lees-Melou","Adama Camara","Patrick Zabi","Rudy Matondo","Vincent Marchetti","Diego Coppola","Otávio","Moustapha Mbow","Samir Chergui","Yoan Koré","Nhoa Sangui","Thibault De Smet","Tuomas Ollila","Emmanuel Mbemba","Hamari Traoré","Kevin Trapp","Obed Nkambadio"];
-var MID="pfc1",PR_RESULT=null; 
+var MID="pfc1",RES=null;
 function pGet(d){if(!d||typeof d!=="object")return null;var g=d.g&&d.g[MID]?d.g[MID]:(typeof d.a==="number"?d:null);return g&&typeof g.a==="number"&&typeof g.b==="number"&&g.a>=0&&g.a<=9&&g.b>=0&&g.b<=9?g:null}
-function pPts(g){if(!PR_RESULT||!g)return null;var p=0,ex=g.a===PR_RESULT.a&&g.b===PR_RESULT.b;
-if(ex)p+=5;else if(Math.sign(g.a-g.b)===Math.sign(PR_RESULT.a-PR_RESULT.b))p+=2;
+function pPts(g){if(!RES||!g)return null;var p=0,ex=g.a===RES.a&&g.b===RES.b;
+if(ex)p+=5;else if(Math.sign(g.a-g.b)===Math.sign(RES.a-RES.b))p+=2;
 function cnt(pr,ac){var left=(ac||[]).slice(),c=0;(Array.isArray(pr)?pr:[]).forEach(function(n){var i=typeof n==="string"&&n?left.indexOf(n):-1;if(i>=0){left.splice(i,1);c++}});return c}
-if(g.m===1){p+=cnt(g.sc,PR_RESULT.psg)+cnt(g.op,PR_RESULT.opp)}return {p:p,ex:ex?1:0}}
+if(g.m===1){p+=cnt(g.sc,RES.psg)+cnt(g.op,RES.opp)}return {p:p,ex:ex?1:0}}
 var PRS={m:0,nm:"",a:2,b:0,sc:[],op:[]};
 function prOpen(){return Date.now()<Date.UTC(2026,11,12,16,0)}
 function oN(lo,hi,sel){var h="";for(var i=lo;i<=hi;i++)h+='<option'+(i===sel?' selected':'')+'>'+i+'</option>';return h}
@@ -763,48 +728,11 @@ $("pr-b").onchange=function(){PRS.b=+this.value;PRS.op=PRS.op.slice(0,PRS.b);prD
 b.querySelectorAll(".prs").forEach(function(x){x.onchange=function(){PRS.sc[+x.dataset.k]=x.value}});
 b.querySelectorAll(".pro").forEach(function(x){x.onchange=function(){PRS.op[+x.dataset.k]=x.value}});
 $("pr-go").onclick=prSave}
-async function prSave(){
-  var m=$("pr-msg");
-
-  if(!prOpen()){
-    m.textContent="Les pronostics sont fermés.";
-    return;
-  }
-
-  if(!window.supabaseClient){
-    m.textContent="Connexion à la base de données indisponible.";
-    return;
-  }
-
-  var sc=[],op=[],i;
-
-  if(PRS.m===1){
-    for(i=0;i<PRS.a;i++)sc.push(PRS.sc[i]||"");
-    for(i=0;i<PRS.b;i++)op.push((PRS.op[i]||"").slice(0,24));
-  }
-
-  var nm=(PRS.nm||NAME||"Anonyme").trim().slice(0,16)||"Anonyme";
-
-  m.textContent="Enregistrement en cours...";
-
-  try{
-    var resultat=await window.supabaseClient
-      .from("pronostics")
-      .insert([{
-        pseudo:nm,
-        score_psg:PRS.a,
-        score_adversaire:PRS.b,
-        buteurs:JSON.stringify({psg:sc,paris_fc:op})
-      }]);
-
-    if(resultat.error)throw resultat.error;
-
-    m.textContent="Ton pronostic est enregistré : PSG "+PRS.a+" – "+PRS.b+" Paris FC.";
-  }catch(e){
-    console.error(e);
-    m.textContent="Enregistrement impossible pour le moment.";
-  }
-}
+function prSave(){var m=$("pr-msg");if(!prOpen()){m.textContent="Les pronostics sont fermés.";return}
+if(!PDB||!PID){m.textContent="Ton pronostic est prêt, mais l’enregistrement n’est pas disponible pour le moment.";return}
+var sc=[],op=[],i;if(PRS.m===1){for(i=0;i<PRS.a;i++)sc.push(PRS.sc[i]||"");for(i=0;i<PRS.b;i++)op.push((PRS.op[i]||"").slice(0,24))}
+var nm=(PRS.nm||NAME||"Anonyme").trim().slice(0,16)||"Anonyme",g={};g[MID]={a:PRS.a,b:PRS.b,m:PRS.m,sc:sc,op:op,t:Date.now()};
+PDB.doc("pronos/"+PID).set({name:nm,g:g,t:Date.now()}).then(function(){m.textContent="Ton pronostic est enregistré : PSG "+PRS.a+" – "+PRS.b+" Paris FC."}).catch(function(){m.textContent="Enregistrement impossible pour le moment."})}
 function prRes(){var o=$("pr-res");o.textContent="";if(!PDB||!PID){o.textContent="Les pronostics des supporters ne sont pas disponibles pour le moment.";return}
 var n=0,sc={},w=0,d=0,l=0,bt={};
 PR.forEach(function(x){x=pGet(x);if(!x)return;n++;var k=x.a+"-"+x.b;sc[k]=(sc[k]||0)+1;if(x.a>x.b)w++;else if(x.a===x.b)d++;else l++;(Array.isArray(x.sc)?x.sc:[]).forEach(function(s){if(typeof s==="string"&&(ho(NMS,s)||s==="Contre son camp"))bt[s]=(bt[s]||0)+1})});
@@ -816,10 +744,10 @@ var bk=topK(bt,5);if(bk.length){addT(o,"Les buteurs parisiens les plus cités");
 function prRank(){var o=$("pr-rk");o.textContent="";
 addT(o,"Barème");
 ["Score exact : 5 points","Bon résultat (victoire ou nul) sans le score exact : 2 points","Chaque buteur trouvé (PSG ou Paris FC, si tu as choisi « Score + buteurs ») : 1 point"].forEach(function(t){var e=document.createElement("p");e.className="mut";e.textContent=t;o.append(e)});
-if(!PR_RESULT){ {var e=document.createElement("p");e.textContent="Le classement s’affichera après le match : les points seront calculés avec le score final et les buteurs.";o.append(e);return}
+if(!RES){var e=document.createElement("p");e.textContent="Le classement s’affichera après le match : les points seront calculés avec le score final et les buteurs.";o.append(e);return}
 var L=[];PR.forEach(function(d){var g=pGet(d),r=pPts(g);if(r)L.push({n:(typeof d.name==="string"&&d.name?d.name:"Anonyme").slice(0,16),p:r.p,x:r.ex})});
 L.sort(function(a,b){return b.p-a.p||b.x-a.x});
-addT(o,"Résultat : PSG "+PR_RESULT.a+" – "+PR_RESULT.b+" Paris FC");
+addT(o,"Résultat : PSG "+RES.a+" – "+RES.b+" Paris FC");
 if(!L.length){var e2=document.createElement("p");e2.textContent="Personne n’avait pronostiqué ce match.";o.append(e2);return}
 L.slice(0,10).forEach(function(x,i){addRow(o,(i+1)+". "+x.n+(x.x?" (score exact)":""),x.p+" pt"+(x.p>1?"s":""))})}
 (async function(){try{var u=await claude.use("user");PID=u?await u.id():null;PDB=await claude.use("db");
@@ -829,70 +757,6 @@ var KO=Date.UTC(2026,11,12,16,15,0);
 function tick(){var s=Math.max(0,Math.floor((KO-Date.now())/1000)),v=[[Math.floor(s/86400),"jours"],[Math.floor(s%86400/3600),"heures"],[Math.floor(s%3600/60),"min"],[s%60,"sec"]];$("cd").innerHTML=v.map(function(x){return '<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'}).join("")}
 tick();setInterval(tick,1000);
 sdDraw();prDraw();prRank();
-</script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("feedback-form");
-  const status = document.getElementById("feedback-status");
-
-  if (!form) return;
-
-  form.addEventListener("submit", async function (event) {
-    event.preventDefault();
-
-    const pseudo = document.getElementById("feedback-pseudo").value.trim();
-    const message = document.getElementById("feedback-message").value.trim();
-
-    if (!message) {
-      status.textContent = "Écris un message avant de l'envoyer.";
-      return;
-    }
-
-    if (!window.supabaseClient) {
-      status.textContent = "Connexion à la base de données indisponible.";
-      return;
-    }
-
-    status.textContent = "Envoi en cours...";
-
-    try {
-      const { error } = await window.supabaseClient
-        .from("messages")
-        .insert([{ pseudo: pseudo || null, message }]);
-
-      if (error) throw error;
-
-      status.textContent = "Merci ! Ton avis a bien été envoyé.";
-      form.reset();
-    } catch (error) {
-      console.error("Erreur Supabase :", error);
-      status.textContent = "Impossible d'envoyer ton avis pour le moment.";
-    }
-  });
-});
-</script>
-
-<!-- CONNEXION AUX STATISTIQUES DES PRONOSTICS -->
-<script>
-async function chargerStatsPronostics() {
-  const zone = document.getElementById("pr-res");
-  if (!zone || !window.supabaseClient) return;
-
-  try {
-    const { data, error } = await window.supabaseClient.functions.invoke(
-      "pronostics-stats"
-    );
-
-    if (error) throw error;
-
-    zone.textContent = data.total + " pronostic(s) enregistré(s).";
-  } catch (error) {
-    console.error("Erreur statistiques :", error);
-    zone.textContent = "Statistiques indisponibles pour le moment.";
-  }
-}
-
-document.addEventListener("DOMContentLoaded", chargerStatsPronostics);
 </script>
 </body>
 </html>
