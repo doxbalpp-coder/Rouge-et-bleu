@@ -759,51 +759,6 @@ tick();setInterval(tick,1000);
 sdDraw();prDraw();
 </script>
 
-<!-- Connexion Supabase - Formulaire de retours -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const SUPABASE_URL = "https://znnyyxytgqulqmakqpop.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_o6-zL98DooeBWx_znXecyg_d4W0liqz";
-
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-  const feedbackForm = document.getElementById("feedback-form");
-
-  if (feedbackForm) {
-    feedbackForm.addEventListener("submit", async function(event) {
-      event.preventDefault();
-
-      const pseudo = document.getElementById("feedback-pseudo").value.trim();
-      const message = document.getElementById("feedback-message").value.trim();
-      const status = document.getElementById("feedback-status");
-
-      if (!message) {
-        status.textContent = "Écris un message avant d'envoyer.";
-        return;
-      }
-
-      status.textContent = "Envoi en cours...";
-
-      const { error } = await supabaseClient
-        .from("messages")
-        .insert([{
-          pseudo: pseudo || null,
-          message: message
-        }]);
-
-      if (error) {
-        console.error(error);
-        status.textContent = "Erreur lors de l'envoi. Réessaie plus tard.";
-      } else {
-        status.textContent = "Merci ! Ton avis a bien été envoyé.";
-        feedbackForm.reset();
-      }
-    });
-  }
-</script>
 
 <!-- Service Worker -->
 <script>
@@ -844,5 +799,66 @@ sdDraw();prDraw();
     <p id="feedback-status" role="status"></p>
   </form>
 </section>
+
+<!-- CONNEXION SUPABASE - FORMULAIRE DE RETOURS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const SUPABASE_URL = "https://znnyyxytgqulqmakqpop.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_o6-zL98DooeBWx_znXecyg_d4W0liqz";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const feedbackForm = document.getElementById("feedback-form");
+  const status = document.getElementById("feedback-status");
+
+  if (!feedbackForm) {
+    console.error("Formulaire de retours introuvable.");
+    return;
+  }
+
+  feedbackForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const pseudo = document.getElementById("feedback-pseudo").value.trim();
+    const message = document.getElementById("feedback-message").value.trim();
+
+    if (!message) {
+      status.textContent = "Écris un message avant de l'envoyer.";
+      return;
+    }
+
+    status.textContent = "Envoi en cours...";
+
+    try {
+      const { error } = await supabaseClient
+        .from("messages")
+        .insert([{
+          pseudo: pseudo || null,
+          message: message
+        }]);
+
+      if (error) {
+        console.error("Erreur Supabase :", error);
+        status.textContent = "Erreur lors de l'envoi. Réessaie plus tard.";
+        return;
+      }
+
+      status.textContent = "Merci ! Ton avis a bien été envoyé.";
+      feedbackForm.reset();
+
+    } catch (error) {
+      console.error("Erreur :", error);
+      status.textContent = "Impossible d'envoyer ton message.";
+    }
+  });
+
+});
+</script>
 </body>
 </html>
