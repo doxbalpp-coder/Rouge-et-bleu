@@ -865,11 +865,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const pseudo = document.getElementById("feedback-pseudo").value.trim();
     const message = document.getElementById("feedback-message").value.trim();
 
-    if (!message) 
-      status.textContent = "Écris un message avant de l'envoyer.";
-      return;
+    if (!message) {
+  status.textContent = "Écris un message avant de l'envoyer.";
+  return;
     }
-
     status.textContent = "Envoi en cours...";
 
     try {
