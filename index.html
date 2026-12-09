@@ -204,6 +204,7 @@ gtag('js', new Date());
 gtag('config', 'G-BLC08E6L91');
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- INITIALISATION SUPABASE -->
 <script>
 window.SUPABASE_URL = "https://znnyyxytgqulqmakqpop.supabase.co";
 window.SUPABASE_KEY = "sb_publishable_o6-zL98DooeBWx_znXecyg_d4W0liqz";
@@ -274,7 +275,7 @@ window.supabaseClient = window.supabase.createClient(
 <p class="mut">Après 13 journées, situation au 7 décembre 2026.</p>
 <h3>Ligue des champions (phase de ligue)</h3>
 <div class="tw"><table id="t2"></table></div>
-<p class="mut">Les 8 premiers sont qualifiés pour les huitièmes, les places 9 à 24 jouent les barrages, les 12 derniers sont éliminés. Situation au soir du 8 décembre, avant les derniers matchs de mercredi.</p>
+<p class="mut">Les 8 premiers sont qualifiés pour les huitièmes, les places 9 à 24 jouent les barrages, les 12 derniers sont éliminés. Situation au soir du 9 décembre, après la 6e journée sur 8. Les deux dernières journées se jouent en janvier. Source : Sportradar.</p>
 </section>
 
 <section class="pg" id="effectif">
@@ -302,7 +303,7 @@ window.supabaseClient = window.supabase.createClient(
 <h3>L’actualité des Titis</h3>
 <div class="card">
 <div class="row"><div><b>David Boly, 17 ans, marque en Ligue des champions</b><br><em>Son premier but pro, lors du 6-0 à Villarreal le 3 novembre.</em></div></div>
-<div class="row"><div><b>Qualifiés en Youth League</b><br><em>Nul 2-2 à Aston Villa après avoir été menés 2-0 jusqu’à la 86e minute : Mbongo (15 ans) et Paisley sauvent les Titis.</em></div></div>
+<div class="row"><div><b>Qualifiés en Youth League</b><br><em>Nul 2-2 à Aston Villa après avoir été menés 2-0 jusqu’à la 86e minute : Mbongo (15 ans) et Paisley sauvent les Titis. Ils finissent 18es de la phase de ligue.</em></div></div>
 <div class="row"><div><b>Youth League : un début de campagne contrasté</b><br><em>6-1 contre le Slovan Bratislava, victoire contre Manchester City, nul face au Barça, défaite contre Villarreal.</em></div></div>
 <div class="row"><div><b>Adam Ayari signe son premier contrat pro</b><br><em>Le milieu offensif de 18 ans a été l’un des joueurs clés de l’U19.</em></div></div>
 </div>
@@ -315,7 +316,10 @@ window.supabaseClient = window.supabase.createClient(
 <div class="row"><div><b>PSG 1-2 Roma</b><br><em>5e journée</em></div><span class="sc l">25 nov.</span></div>
 <div class="row"><div><b>Aston Villa 2-2 PSG</b><br><em>6e journée · Koukaba csc 40’, Mead 44’ ; Mbongo 86’, Paisley 90’</em></div><span class="sc d">8 déc.</span></div>
 </div>
-<div class="card"><b>Qualifiés pour la suite</b><br>Le PSG U19 termine sa phase de ligue avec 8 points (2 victoires, 2 nuls, 2 défaites, 12 buts marqués, 9 encaissés). Il est 15e provisoire : les 22 premiers vont en phase finale. Le classement définitif tombe après les derniers matchs de mercredi.<br><span class="mut">Sources : psg.fr, Foot Mercato, Les Titis du PSG.</span></div>
+<div class="card"><b>Qualifiés pour la suite</b><br>Le PSG U19 termine sa phase de ligue à la 18e place avec 8 points (2 victoires, 2 nuls, 2 défaites, 12 buts marqués, 9 encaissés), selon le classement final après la 6e journée. Parisfans le compte parmi les qualifiés pour les 16es de finale.<br><span class="mut">Sources : Parisfans, MatchEnDirect, psg.fr.</span></div>
+<h3>Classement de la Youth League (phase de ligue)</h3>
+<div class="tw"><table id="ty"></table></div>
+<p class="mut">Classement final après la 6e journée, le 9 décembre 2026 (36 équipes, voie Ligue des champions). Les égalités de points sont départagées par la différence de buts. Source : MatchEnDirect.</p>
 <h3>L’effectif U19 en Youth League</h3>
 <p class="mut">Les jeunes de l’U19 utilisés cette saison. Un tiret signifie que l’information n’est pas disponible. Les numéros changent parfois d’un match à l’autre.</p>
 <div id="sj"></div>
@@ -503,9 +507,10 @@ $("nx").innerHTML=NX.map(function(m){return '<div class="row"><div><b>'+m[1]+'</
 $("rs").innerHTML=RES.map(function(m){return '<div class="row"><div><b>'+m[1]+'</b><br><em>'+m[2]+'</em></div><span class="sc '+m[3]+'">'+m[0]+'</span></div>'}).join("");
 
 var L1=[["Paris SG",10,2,1,32],["Marseille",8,0,5,24],["Paris FC",7,3,3,24],["Lyon",7,2,4,23],["Monaco",6,5,2,23],["Lille",6,4,3,22],["Brest",6,3,4,21],["Nice",6,2,5,20],["Rennes",6,2,5,20],["Lorient",5,4,4,19],["Lens",5,2,6,17],["Toulouse",4,5,4,17],["Le Mans",3,6,4,15],["Strasbourg",4,1,8,13],["Auxerre",3,3,7,12],["Troyes",3,2,8,11],["Angers",2,2,9,8],["Le Havre",1,2,10,5]];
-var CL=[["FC Barcelone",5,0,1,15],["Real Madrid",5,0,0,15],["Paris SG",4,2,0,14],["Como",4,0,1,12],["Liverpool",4,0,1,12],["Betis",4,0,1,12],["Arsenal",3,2,0,11],["Sporting",3,2,1,11],["Aston Villa",3,1,2,10],["Man. City",3,1,2,10],["Dortmund",3,1,1,10],["Galatasaray",3,1,2,10],["Inter",3,0,2,9],["Bruges",3,0,3,9],["Villarreal",3,0,3,9],["Bayern",2,2,2,8],["Man. United",2,2,2,8],["Fenerbahçe",2,2,1,8],["Stuttgart",2,1,2,7],["Atlético",2,1,2,7],["Viking",2,1,3,7],["Naples",2,1,3,7],["Leipzig",2,1,3,7],["Bodø/Glimt",2,1,2,7],["Roma",1,3,2,6],["LASK",2,0,3,6],["Porto",2,0,3,6],["Shakhtar",1,1,3,4],["Slavia Prague",1,1,4,4],["Lille",1,1,3,4],["PSV",1,1,3,4],["AEK Athènes",1,1,4,4],["Feyenoord",1,0,5,3],["Sabah",1,0,5,3],["Lens",1,0,4,3],["Slovan Bratislava",0,0,5,0]];
+var CL=[["Real Madrid",6,0,0,18],["FC Barcelone",5,0,1,15],["Paris SG",4,2,0,14],["Como",4,1,1,13],["Betis",4,1,1,13],["Dortmund",4,1,1,13],["Liverpool",4,0,2,12],["Sporting",3,2,1,11],["Arsenal",3,2,1,11],["Aston Villa",3,1,2,10],["Man. City",3,1,2,10],["Galatasaray",3,1,2,10],["Inter",3,0,3,9],["Porto",3,0,3,9],["Bruges",3,0,3,9],["Villarreal",3,0,3,9],["Fenerbahçe",2,3,1,9],["Bayern",2,2,2,8],["Atlético",2,2,2,8],["Man. United",2,2,2,8],["Shakhtar",2,1,3,7],["LASK",2,1,3,7],["Stuttgart",2,1,3,7],["Viking",2,1,3,7],["Naples",2,1,3,7],["Leipzig",2,1,3,7],["Lille",2,1,3,7],["Bodø/Glimt",2,1,3,7],["Roma",1,3,2,6],["Lens",2,0,4,6],["PSV",1,2,3,5],["Slavia Prague",1,1,4,4],["AEK Athènes",1,1,4,4],["Feyenoord",1,0,5,3],["Sabah",1,0,5,3],["Slovan Bratislava",0,0,6,0]];
 function tab(id,d,cut){$(id).innerHTML='<tr><th>#</th><th>Équipe</th><th>J</th><th>V</th><th>N</th><th>D</th><th>Pts</th></tr>'+d.map(function(t,i){return '<tr class="'+(t[0]==="Paris SG"?"me ":"")+(cut&&(i===cut||(cut===8&&i===24))?"cut":"")+'"><td>'+(i+1)+'</td><td>'+t[0]+'</td><td>'+(t[1]+t[2]+t[3])+'</td><td>'+t[1]+'</td><td>'+t[2]+'</td><td>'+t[3]+'</td><td>'+t[4]+'</td></tr>'}).join("")}
-tab("t1",L1,0);tab("t2",CL,8);
+var YL=[["Villarreal",5,1,0,16],["Atlético de Madrid",5,1,0,16],["Porto",5,0,1,15],["Real Madrid",4,2,0,14],["Roma",4,1,1,13],["Bruges",4,1,1,13],["Slavia Prague",4,1,1,13],["Feyenoord",4,0,2,12],["Lens",4,0,2,12],["Viking",4,0,2,12],["Betis",3,2,1,11],["LASK",3,1,2,10],["PSV",3,1,2,10],["Man. City",3,1,2,10],["FC Barcelone",2,2,2,8],["Stuttgart",2,2,2,8],["Man. United",2,2,2,8],["Paris SG",2,2,2,8],["Liverpool",2,2,2,8],["Bayern",2,2,2,8],["Lille",2,2,2,8],["Arsenal",2,2,2,8],["Sporting",2,2,2,8],["Dortmund",2,1,3,7],["AEK Athènes",1,4,1,7],["Inter",2,1,3,7],["Galatasaray",1,3,2,6],["Aston Villa",1,2,3,5],["Como",1,2,3,5],["Shakhtar",1,1,4,4],["Slovan Bratislava",1,1,4,4],["Naples",1,0,5,3],["Bodø/Glimt",1,0,5,3],["Leipzig",0,1,5,1],["Fenerbahçe",0,0,6,0],["Sabah",0,0,6,0]];
+tab("t1",L1,0);tab("t2",CL,8);if($("ty"))tab("ty",YL,-1);
 
 var PAL=[[2,"Ligues des champions","2025 (5-0 contre l’Inter) et 2026 (Arsenal, aux tirs au but)"],[14,"Championnats de France","Dernier titre en 2026, record du championnat"],[16,"Coupes de France","Dernière en 2025, record de la compétition"],[9,"Coupes de la Ligue","Dernière en 2020"],[14,"Trophées des champions","Dernier en janvier 2026, record"],[2,"Supercoupes de l’UEFA","2025 et 2026"],[1,"Coupe intercontinentale","2025, contre Flamengo"],[1,"Coupe des Coupes","1996"]];
 $("pal").innerHTML=PAL.map(function(t){return '<div class="tr"><span class="big">'+t[0]+'</span><div><b>'+t[1]+'</b><br><span class="mut">'+t[2]+'</span></div></div>'}).join("");
@@ -729,12 +734,12 @@ addT(o,n+" composition"+(n>1?"s":"")+" enregistrée"+(n>1?"s":""));
 addT(o,"Dispositifs les plus choisis");topK(f,3).forEach(function(k){addRow(o,k,Math.round(f[k]*100/n)+" %")});
 addT(o,"Les joueurs les plus choisis");topK(p,11).forEach(function(k){addRow(o,k,Math.round(p[k]*100/n)+" %")})}
 var PFC=["Pablo Pagis","Moses Simon","Ilan Kebbal","Luca Koleosho","Jonathan Ikoné","Lassine Sinayoko","Jean-Philippe Krasso","Omar Sissoko","Maxime Lopez","Pierre Lees-Melou","Adama Camara","Patrick Zabi","Rudy Matondo","Vincent Marchetti","Diego Coppola","Otávio","Moustapha Mbow","Samir Chergui","Yoan Koré","Nhoa Sangui","Thibault De Smet","Tuomas Ollila","Emmanuel Mbemba","Hamari Traoré","Kevin Trapp","Obed Nkambadio"];
-var MID="pfc1",RES=null;
+var MID="pfc1",PR_RESULT=null; 
 function pGet(d){if(!d||typeof d!=="object")return null;var g=d.g&&d.g[MID]?d.g[MID]:(typeof d.a==="number"?d:null);return g&&typeof g.a==="number"&&typeof g.b==="number"&&g.a>=0&&g.a<=9&&g.b>=0&&g.b<=9?g:null}
-function pPts(g){if(!RES||!g)return null;var p=0,ex=g.a===RES.a&&g.b===RES.b;
-if(ex)p+=5;else if(Math.sign(g.a-g.b)===Math.sign(RES.a-RES.b))p+=2;
+function pPts(g){if(!PR_RESULT||!g)return null;var p=0,ex=g.a===PR_RESULT.a&&g.b===PR_RESULT.b;
+if(ex)p+=5;else if(Math.sign(g.a-g.b)===Math.sign(PR_RESULT.a-PR_RESULT.b))p+=2;
 function cnt(pr,ac){var left=(ac||[]).slice(),c=0;(Array.isArray(pr)?pr:[]).forEach(function(n){var i=typeof n==="string"&&n?left.indexOf(n):-1;if(i>=0){left.splice(i,1);c++}});return c}
-if(g.m===1){p+=cnt(g.sc,RES.psg)+cnt(g.op,RES.opp)}return {p:p,ex:ex?1:0}}
+if(g.m===1){p+=cnt(g.sc,PR_RESULT.psg)+cnt(g.op,PR_RESULT.opp)}return {p:p,ex:ex?1:0}}
 var PRS={m:0,nm:"",a:2,b:0,sc:[],op:[]};
 function prOpen(){return Date.now()<Date.UTC(2026,11,12,16,0)}
 function oN(lo,hi,sel){var h="";for(var i=lo;i<=hi;i++)h+='<option'+(i===sel?' selected':'')+'>'+i+'</option>';return h}
@@ -758,11 +763,48 @@ $("pr-b").onchange=function(){PRS.b=+this.value;PRS.op=PRS.op.slice(0,PRS.b);prD
 b.querySelectorAll(".prs").forEach(function(x){x.onchange=function(){PRS.sc[+x.dataset.k]=x.value}});
 b.querySelectorAll(".pro").forEach(function(x){x.onchange=function(){PRS.op[+x.dataset.k]=x.value}});
 $("pr-go").onclick=prSave}
-function prSave(){var m=$("pr-msg");if(!prOpen()){m.textContent="Les pronostics sont fermés.";return}
-if(!PDB||!PID){m.textContent="Ton pronostic est prêt, mais l’enregistrement n’est pas disponible pour le moment.";return}
-var sc=[],op=[],i;if(PRS.m===1){for(i=0;i<PRS.a;i++)sc.push(PRS.sc[i]||"");for(i=0;i<PRS.b;i++)op.push((PRS.op[i]||"").slice(0,24))}
-var nm=(PRS.nm||NAME||"Anonyme").trim().slice(0,16)||"Anonyme",g={};g[MID]={a:PRS.a,b:PRS.b,m:PRS.m,sc:sc,op:op,t:Date.now()};
-PDB.doc("pronos/"+PID).set({name:nm,g:g,t:Date.now()}).then(function(){m.textContent="Ton pronostic est enregistré : PSG "+PRS.a+" – "+PRS.b+" Paris FC."}).catch(function(){m.textContent="Enregistrement impossible pour le moment."})}
+async function prSave(){
+  var m=$("pr-msg");
+
+  if(!prOpen()){
+    m.textContent="Les pronostics sont fermés.";
+    return;
+  }
+
+  if(!window.supabaseClient){
+    m.textContent="Connexion à la base de données indisponible.";
+    return;
+  }
+
+  var sc=[],op=[],i;
+
+  if(PRS.m===1){
+    for(i=0;i<PRS.a;i++)sc.push(PRS.sc[i]||"");
+    for(i=0;i<PRS.b;i++)op.push((PRS.op[i]||"").slice(0,24));
+  }
+
+  var nm=(PRS.nm||NAME||"Anonyme").trim().slice(0,16)||"Anonyme";
+
+  m.textContent="Enregistrement en cours...";
+
+  try{
+    var resultat=await window.supabaseClient
+      .from("pronostics")
+      .insert([{
+        pseudo:nm,
+        score_psg:PRS.a,
+        score_adversaire:PRS.b,
+        buteurs:JSON.stringify({psg:sc,paris_fc:op})
+      }]);
+
+    if(resultat.error)throw resultat.error;
+
+    m.textContent="Ton pronostic est enregistré : PSG "+PRS.a+" – "+PRS.b+" Paris FC.";
+  }catch(e){
+    console.error(e);
+    m.textContent="Enregistrement impossible pour le moment.";
+  }
+}
 function prRes(){var o=$("pr-res");o.textContent="";if(!PDB||!PID){o.textContent="Les pronostics des supporters ne sont pas disponibles pour le moment.";return}
 var n=0,sc={},w=0,d=0,l=0,bt={};
 PR.forEach(function(x){x=pGet(x);if(!x)return;n++;var k=x.a+"-"+x.b;sc[k]=(sc[k]||0)+1;if(x.a>x.b)w++;else if(x.a===x.b)d++;else l++;(Array.isArray(x.sc)?x.sc:[]).forEach(function(s){if(typeof s==="string"&&(ho(NMS,s)||s==="Contre son camp"))bt[s]=(bt[s]||0)+1})});
@@ -774,10 +816,10 @@ var bk=topK(bt,5);if(bk.length){addT(o,"Les buteurs parisiens les plus cités");
 function prRank(){var o=$("pr-rk");o.textContent="";
 addT(o,"Barème");
 ["Score exact : 5 points","Bon résultat (victoire ou nul) sans le score exact : 2 points","Chaque buteur trouvé (PSG ou Paris FC, si tu as choisi « Score + buteurs ») : 1 point"].forEach(function(t){var e=document.createElement("p");e.className="mut";e.textContent=t;o.append(e)});
-if(!RES){var e=document.createElement("p");e.textContent="Le classement s’affichera après le match : les points seront calculés avec le score final et les buteurs.";o.append(e);return}
+if(!PR_RESULT){ {var e=document.createElement("p");e.textContent="Le classement s’affichera après le match : les points seront calculés avec le score final et les buteurs.";o.append(e);return}
 var L=[];PR.forEach(function(d){var g=pGet(d),r=pPts(g);if(r)L.push({n:(typeof d.name==="string"&&d.name?d.name:"Anonyme").slice(0,16),p:r.p,x:r.ex})});
 L.sort(function(a,b){return b.p-a.p||b.x-a.x});
-addT(o,"Résultat : PSG "+RES.a+" – "+RES.b+" Paris FC");
+addT(o,"Résultat : PSG "+PR_RESULT.a+" – "+PR_RESULT.b+" Paris FC");
 if(!L.length){var e2=document.createElement("p");e2.textContent="Personne n’avait pronostiqué ce match.";o.append(e2);return}
 L.slice(0,10).forEach(function(x,i){addRow(o,(i+1)+". "+x.n+(x.x?" (score exact)":""),x.p+" pt"+(x.p>1?"s":""))})}
 (async function(){try{var u=await claude.use("user");PID=u?await u.id():null;PDB=await claude.use("db");
@@ -816,7 +858,7 @@ document.addEventListener("DOMContentLoaded", function () {
     try {
       const { error } = await window.supabaseClient
         .from("messages")
-        .insert([{ pseudo: pseudo || null, message: message }]);
+        .insert([{ pseudo: pseudo || null, message }]);
 
       if (error) throw error;
 
@@ -828,6 +870,29 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+</script>
+
+<!-- CONNEXION AUX STATISTIQUES DES PRONOSTICS -->
+<script>
+async function chargerStatsPronostics() {
+  const zone = document.getElementById("pr-res");
+  if (!zone || !window.supabaseClient) return;
+
+  try {
+    const { data, error } = await window.supabaseClient.functions.invoke(
+      "pronostics-stats"
+    );
+
+    if (error) throw error;
+
+    zone.textContent = data.total + " pronostic(s) enregistré(s).";
+  } catch (error) {
+    console.error("Erreur statistiques :", error);
+    zone.textContent = "Statistiques indisponibles pour le moment.";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", chargerStatsPronostics);
 </script>
 </body>
 </html>
