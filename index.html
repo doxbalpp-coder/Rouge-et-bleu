@@ -762,7 +762,7 @@ try{
 var resultat=await window.supabaseClient
 .from("pronostics")
 .insert([{
-"Pseudo":nm,
+"pseudo":nm,
 score_psg:PRS.a,
 score_adversaire:PRS.b,
 buteurs:JSON.stringify({psg:sc,paris_fc:op})
