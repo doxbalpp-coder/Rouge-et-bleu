@@ -848,7 +848,9 @@ document.addEventListener("DOMContentLoaded", function () {
   const SUPABASE_KEY = "sb_publishable_o6-zL98DooeBWx_znXecyg_d4W0liqz";
 
  const supabaseClient = window.supabaseClient = window.supabase.createClient(
-
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
   const feedbackForm = document.getElementById("feedback-form");
   const status = document.getElementById("feedback-status");
 
