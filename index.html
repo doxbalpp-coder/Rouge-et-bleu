@@ -470,6 +470,22 @@ window.supabaseClient = window.supabase.createClient(
 <div class="card" id="gz"></div>
 </section>
 
+<!-- RUBRIQUE VOS RETOURS -->
+<section id="retours">
+  <h2>Vos retours</h2>
+  <p>Une suggestion ou un avis sur le site ? Envoie-moi ton message !</p>
+
+  <form id="feedback-form">
+    <label for="feedback-pseudo">Ton pseudo (facultatif)</label>
+    <input type="text" id="feedback-pseudo" placeholder="Ton pseudo">
+
+    <label for="feedback-message">Ton message</label>
+    <textarea id="feedback-message" placeholder="Écris ton avis ici..." required></textarea>
+
+    <button type="submit">Envoyer mon avis</button>
+    <p id="feedback-status"></p>
+  </form>
+</section>
 </main>
 <script>
 var P=[["accueil","Accueil"],["matchs","Matchs"],["classements","Classements"],["effectif","Effectif"],["mercato","Mercato"],["palmares","Palmarès"],["jeunes","Jeunes"],["histoire","Histoire"],["legendes","Légendes"],["jeux","Jeux"],["sondage","Sondage"],["pronos","Pronostics"],["billets","Places"],["maillots","Maillots"]];
@@ -771,6 +787,47 @@ var KO=Date.UTC(2026,11,12,16,15,0);
 function tick(){var s=Math.max(0,Math.floor((KO-Date.now())/1000)),v=[[Math.floor(s/86400),"jours"],[Math.floor(s%86400/3600),"heures"],[Math.floor(s%3600/60),"min"],[s%60,"sec"]];$("cd").innerHTML=v.map(function(x){return '<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'}).join("")}
 tick();setInterval(tick,1000);
 sdDraw();prDraw();prRank();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("feedback-form");
+  const status = document.getElementById("feedback-status");
+
+  if (!form) return;
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const pseudo = document.getElementById("feedback-pseudo").value.trim();
+    const message = document.getElementById("feedback-message").value.trim();
+
+    if (!message) {
+      status.textContent = "Écris un message avant de l'envoyer.";
+      return;
+    }
+
+    if (!window.supabaseClient) {
+      status.textContent = "Connexion à la base de données indisponible.";
+      return;
+    }
+
+    status.textContent = "Envoi en cours...";
+
+    try {
+      const { error } = await window.supabaseClient
+        .from("messages")
+        .insert([{ pseudo: pseudo || null, message: message }]);
+
+      if (error) throw error;
+
+      status.textContent = "Merci ! Ton avis a bien été envoyé.";
+      form.reset();
+    } catch (error) {
+      console.error("Erreur Supabase :", error);
+      status.textContent = "Impossible d'envoyer ton avis pour le moment.";
+    }
+  });
+});
 </script>
 </body>
 </html>
