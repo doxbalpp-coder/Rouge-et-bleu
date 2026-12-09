@@ -846,10 +846,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const SUPABASE_URL = "https://znnyyxytgqulqmakqpop.supabase.co";
   const SUPABASE_KEY = "sb_publishable_o6-zL98DooeBWx_znXecyg_d4W0liqz";
 
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+ const supabaseClient = window.supabaseClient = window.supabase.createClient(
 
   const feedbackForm = document.getElementById("feedback-form");
   const status = document.getElementById("feedback-status");
@@ -865,7 +862,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const pseudo = document.getElementById("feedback-pseudo").value.trim();
     const message = document.getElementById("feedback-message").value.trim();
 
-    if (!message) {
+    if (!message) 
       status.textContent = "Écris un message avant de l'envoyer.";
       return;
     }
