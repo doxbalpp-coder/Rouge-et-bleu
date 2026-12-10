@@ -801,5 +801,128 @@ function tick(){var s=Math.max(0,Math.floor((KO-Date.now())/1000)),v=[[Math.floo
 tick();setInterval(tick,1000);
 sdDraw();prDraw();prRank();
 </script>
+
+<!-- FORMULAIRE D'AVIS ROUGE & BLEU -->
+<section id="retours" class="feedback-section">
+  <h2>💬 Votre avis nous intéresse</h2>
+  <p>Une suggestion, une remarque ou un avis sur le site ? Écrivez-nous !</p>
+
+  <form id="feedback-form">
+    <input
+      type="text"
+      id="feedback-pseudo"
+      placeholder="Votre pseudo (facultatif)"
+    >
+
+    <textarea
+      id="feedback-message"
+      placeholder="Écrivez votre avis ici..."
+      required
+      maxlength="2000"
+    ></textarea>
+
+    <button type="submit">Envoyer mon avis</button>
+
+    <p id="feedback-status"></p>
+  </form>
+</section>
+
+<style>
+.feedback-section {
+  background: #001a33;
+  color: white;
+  padding: 25px;
+  border-radius: 15px;
+  margin: 25px 0;
+}
+
+.feedback-section h2 {
+  text-align: center;
+}
+
+.feedback-section p {
+  text-align: center;
+}
+
+#feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#feedback-pseudo {
+  padding: 14px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+
+#feedback-message {
+  width: 100%;
+  min-height: 220px;
+  box-sizing: border-box;
+  padding: 15px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  resize: vertical;
+  font-family: inherit;
+}
+
+#feedback-form button {
+  padding: 15px;
+  background: #d4af37;
+  color: #001a33;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#feedback-status {
+  font-weight: bold;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const supabaseClient = window.supabase.createClient(
+  "https://znnyyxytgqulqmakqpop.supabase.co",
+  "sb_publishable_o6-zL98DooeBWx_znXecyg_d4W0liqz"
+);
+
+document.getElementById("feedback-form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const pseudo = document.getElementById("feedback-pseudo").value.trim();
+  const message = document.getElementById("feedback-message").value.trim();
+  const status = document.getElementById("feedback-status");
+  const button = this.querySelector("button");
+
+  if (!message) return;
+
+  button.disabled = true;
+  status.textContent = "Envoi en cours...";
+
+  const { error } = await supabaseClient
+    .from("messages")
+    .insert([{
+      pseudo: pseudo || null,
+      message: message
+    }]);
+
+  if (error) {
+    status.textContent = "Erreur lors de l'envoi. Réessayez.";
+    console.error(error);
+  } else {
+    status.textContent = "Merci ! Votre avis a bien été envoyé.";
+    this.reset();
+  }
+
+  button.disabled = false;
+});
+</script>
 </body>
 </html>
