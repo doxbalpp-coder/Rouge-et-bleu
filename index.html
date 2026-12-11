@@ -488,34 +488,10 @@ header .pdp{position:absolute;top:7px;right:8px;width:82px;height:auto;color:var
 <p><label>Ta note <select id="av-note"><option value="5">5 sur 5</option><option value="4">4 sur 5</option><option value="3">3 sur 5</option><option value="2">2 sur 5</option><option value="1">1 sur 5</option></select></label></p>
 <p><textarea id="av-msg" maxlength="500" rows="4" placeholder="Ton message (500 caractères maximum)" aria-label="Ton message"></textarea></p>
 <p><button id="av-go">Envoyer mon avis</button></p><p class="mut" id="av-info"></p></div>
-<section class="pg" id="retours">
-  <h2>Donner mon avis</h2>
-
-  <div class="card" style="padding:25px;">
-    <form id="feedback-form" style="display:flex;flex-direction:column;gap:18px;">
-
-      <input id="feedback-pseudo"
-        type="text"
-        placeholder="Ton pseudo (facultatif)"
-        style="padding:15px;border-radius:10px;">
-
-      <textarea id="feedback-message"
-        placeholder="Partage ton avis sur Rouge & Bleu..."
-        required
-        style="padding:15px;min-height:150px;border-radius:10px;"></textarea>
-
-      <button type="submit" style="padding:15px;border-radius:10px;">
-        Envoyer mon avis
-      </button>
-
-      <p id="feedback-status"></p>
-    </form>
-  </div>
-</section>
 </main>
 <script src="config.js"></script>
 <script>
-var P=[["accueil","Accueil"],["matchs","Matchs"],["classements","Classements"],["effectif","Effectif"],["mercato","Mercato"],["palmares","Palmarès"],["jeunes","Jeunes"],["histoire","Histoire"],["legendes","Légendes"],["jeux","Jeux"],["sondage","Sondage"],["pronos","Pronostics"],["billets","Places"],["maillots","Maillots"],["retours","Donner mon avis"]];
+var P=[["accueil","Accueil"],["matchs","Matchs"],["classements","Classements"],["effectif","Effectif"],["mercato","Mercato"],["palmares","Palmarès"],["jeunes","Jeunes"],["histoire","Histoire"],["legendes","Légendes"],["jeux","Jeux"],["sondage","Sondage"],["pronos","Pronostics"],["billets","Places"],["maillots","Maillots"]];
 var $=function(i){return document.getElementById(i)};
 $("nav").innerHTML=P.map(function(p){return '<a href="#'+p[0]+'" data-p="'+p[0]+'">'+p[1]+'</a>'}).join("");
 function route(){var h=location.hash.slice(1);if(!P.some(function(p){return p[0]===h}))h="accueil";
@@ -789,18 +765,7 @@ pk.innerHTML='<p><b>Poste n°'+(PSEL+1)+'</b></p>'+(PS.sl[PSEL]?'<button class="
 pk.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){PS.sl[PSEL]=b.dataset.n;PSEL=-1;sdDraw()}})}
 $("sd-ok").onclick=function(){var m=$("sd-msg");if(PS.sl.some(function(x){return !x})){m.textContent="Il faut placer 11 joueurs.";return}
 if(!PDB||!PID){m.textContent="Ta composition est prête, mais l’enregistrement n’est pas disponible pour le moment.";return}
-supabaseClient.from("lineup").insert({
-  pseudo: "Anonyme",
-  formation: PS.f,
-  joueurs: PS.sl.slice()
-}).then(function(res){
-  if(res.error){
-    m.textContent="Enregistrement impossible pour le moment.";
-    console.error(res.error);
-  } else {
-    m.textContent="Ta composition est enregistrée.";
-  }
-});  
+PDB.doc("lineups/"+PID).set({f:PS.f,p:PS.sl.slice(),t:Date.now()}).then(function(){m.textContent="Ta composition est enregistrée."}).catch(function(){m.textContent="Enregistrement impossible pour le moment."})};
 $("sd-clr").onclick=function(){PS.sl=["","","","","","","","","","",""];PSEL=-1;$("sd-msg").textContent="";sdDraw()};
 function topK(o,k){return Object.keys(o).sort(function(a,b){return o[b]-o[a]}).slice(0,k)}
 function addRow(o,a,b){var r=document.createElement("div"),x=document.createElement("span"),y=document.createElement("span");r.className="row";x.textContent=a;y.className="sc";y.textContent=b;r.append(x,y);o.append(r)}
@@ -885,39 +850,6 @@ var KO=Date.UTC(2026,11,12,16,15,0);
 function tick(){var s=Math.max(0,Math.floor((KO-Date.now())/1000)),v=[[Math.floor(s/86400),"jours"],[Math.floor(s%86400/3600),"heures"],[Math.floor(s%3600/60),"min"],[s%60,"sec"]];$("cd").innerHTML=v.map(function(x){return '<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'}).join("")}
 tick();setInterval(tick,1000);
 sdDraw();prDraw();prRank();
-</script>
-<!-- CONNEXION SUPABASE - FORMULAIRE D'AVIS -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-const supabaseClient = window.supabase.createClient(
-  "https://znnyyxytgqulqmakqpop.supabase.co",
-  "sb_publishable_o6-zL98DooeBWx_znXecyg_d4W0liqz"
-);
-
-document.getElementById("feedback-form").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const pseudo = document.getElementById("feedback-pseudo").value.trim();
-  const message = document.getElementById("feedback-message").value.trim();
-  const status = document.getElementById("feedback-status");
-
-  if (!message) {
-    status.textContent = "Écris ton avis avant de l'envoyer.";
-    return;
-  }
-
-  const { error } = await supabaseClient
-    .from("messages")
-    .insert([{ pseudo: pseudo || "Anonyme", message: message }]);
-
-  if (error) {
-    status.textContent = "Erreur lors de l'envoi. Réessaie plus tard.";
-  } else {
-    status.textContent = "Merci ! Ton avis a bien été envoyé.";
-    document.getElementById("feedback-form").reset();
-  }
-});
 </script>
 </body>
 </html>
