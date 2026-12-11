@@ -25,7 +25,6 @@ nav a.on{background:var(--red);color:#fff}
 nav a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
 .pg{display:none}.pg.on{display:block}
- #retours{display:block!important}
 h2{font-size:38px;margin-bottom:14px;color:var(--blue)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:#fff}}
 :root[data-theme="dark"] h2{color:#fff}
@@ -241,6 +240,7 @@ header .pdp{position:absolute;top:7px;right:8px;width:82px;height:auto;color:var
 <div class="card"><b>Venir au Parc ou porter les couleurs</b><br><a class="btn" href="#billets">Prendre des places</a><a class="btn" href="#maillots">Voir les maillots</a></div>
 <h3>L’actualité du club</h3>
 <div class="card">
+<div class="row"><div><b>« PSG – Changing the Game » : le docu-série sur le back-to-back arrive sur Disney+</b><br><em>Le PSG a annoncé ce vendredi 11 décembre une série documentaire de 12 épisodes d’environ 30 minutes, produite par Mediawan, sur ses deux sacres consécutifs en Ligue des champions. Elle sera disponible en exclusivité sur ESPN via Disney+ à partir du 29 janvier 2027. Au programme : les coulisses du vestiaire, des images inédites de causeries de Luis Enrique et la parole de Nasser Al-Khelaïfi, Luis Campos et Luis Enrique. Sources : PSG.fr, Made in Foot, Footeo.</em></div></div>
 <div class="row"><div><img class="lgp" id="ts0" alt="Thiago Silva et Nasser Al-Khelaïfi avec un maillot floqué T. Silva 2" style="width:132px"><b>Thiago Silva invité au Parc des Princes pour PSG – Paris FC</b><br><em>Nasser Al-Khelaïfi a invité l’ancien capitaine parisien à la réception du Paris FC, samedi 12 décembre. Ce sera son retour au Parc des Princes depuis son départ du club, en 2020. Il avait porté le maillot parisien à 315 reprises en huit saisons.</em></div></div>
 <div class="row"><div><img class="lgp" id="ms0" alt="Senny Mayulu, nommé pour le prix du meilleur joueur du mois de novembre, Trophées UNFP" width="84"><b>Senny Mayulu nommé pour le prix du meilleur joueur du mois de novembre</b><br><em>Le milieu des Titis est l’un des trois nommés pour le Trophée UNFP du meilleur joueur de Ligue 1 du mois de novembre, avec Amine Gouiri (OM) et Elye Wahi (OGC Nice). Selon psg.fr, les votes étaient ouverts jusqu’au mercredi 9 décembre à 23h59. <a class="btn" href="https://www.tropheesunfp.com" target="_blank" rel="noopener">Voter sur le site des Trophées UNFP</a></em></div></div>
 <div class="row"><div><b>Senny Mayulu suspendu un match</b><br><em>Le milieu écope d’un match ferme de suspension, suite à son carton rouge face à Toulouse.</em></div></div>
@@ -489,17 +489,6 @@ header .pdp{position:absolute;top:7px;right:8px;width:82px;height:auto;color:var
 <p><label>Ta note <select id="av-note"><option value="5">5 sur 5</option><option value="4">4 sur 5</option><option value="3">3 sur 5</option><option value="2">2 sur 5</option><option value="1">1 sur 5</option></select></label></p>
 <p><textarea id="av-msg" maxlength="500" rows="4" placeholder="Ton message (500 caractères maximum)" aria-label="Ton message"></textarea></p>
 <p><button id="av-go">Envoyer mon avis</button></p><p class="mut" id="av-info"></p></div>
-<section class="pg" id="retours">
-  <h2>Donner mon avis</h2>
-  <div class="card" style="padding:25px;">
-    <form id="feedback-form" style="display:flex;flex-direction:column;gap:18px;">
-      <input id="feedback-pseudo" type="text" placeholder="Ton pseudo (facultatif)" style="padding:15px;border-radius:10px;">
-      <textarea id="feedback-message" placeholder="Partage ton avis sur Rouge & Bleu..." required style="padding:15px;min-height:150px;"></textarea>
-      <button type="submit" style="padding:15px;border-radius:10px;">Envoyer mon avis</button>
-      <p id="feedback-status"></p>
-    </form>
-  </div>
-</section>
 </main>
 <script src="config.js"></script>
 <script>
@@ -862,38 +851,6 @@ var KO=Date.UTC(2026,11,12,16,15,0);
 function tick(){var s=Math.max(0,Math.floor((KO-Date.now())/1000)),v=[[Math.floor(s/86400),"jours"],[Math.floor(s%86400/3600),"heures"],[Math.floor(s%3600/60),"min"],[s%60,"sec"]];$("cd").innerHTML=v.map(function(x){return '<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'}).join("")}
 tick();setInterval(tick,1000);
 sdDraw();prDraw();prRank();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-const supabaseClient = window.supabase.createClient(
-  "https://znnyyxytgqulqmakqpop.supabase.co",
-  "sb_publishable_o6-zL98DooeBWx_znXecyg_d4W0liqz"
-);
-
-document.getElementById("feedback-form").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const pseudo = document.getElementById("feedback-pseudo").value.trim();
-  const message = document.getElementById("feedback-message").value.trim();
-  const status = document.getElementById("feedback-status");
-
-  if (!message) {
-    status.textContent = "Écris ton avis avant de l'envoyer.";
-    return;
-  }
-
-  const { error } = await supabaseClient
-    .from("messages")
-    .insert([{ pseudo: pseudo || "Anonyme", message: message }]);
-
-  if (error) {
-    status.textContent = "Erreur lors de l'envoi. Réessaie plus tard.";
-  } else {
-    status.textContent = "Merci ! Ton avis a bien été envoyé.";
-    document.getElementById("feedback-form").reset();
-  }
-});
 </script>
 </body>
 </html>
