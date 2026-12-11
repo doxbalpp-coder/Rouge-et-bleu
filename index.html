@@ -488,6 +488,30 @@ header .pdp{position:absolute;top:7px;right:8px;width:82px;height:auto;color:var
 <p><label>Ta note <select id="av-note"><option value="5">5 sur 5</option><option value="4">4 sur 5</option><option value="3">3 sur 5</option><option value="2">2 sur 5</option><option value="1">1 sur 5</option></select></label></p>
 <p><textarea id="av-msg" maxlength="500" rows="4" placeholder="Ton message (500 caractères maximum)" aria-label="Ton message"></textarea></p>
 <p><button id="av-go">Envoyer mon avis</button></p><p class="mut" id="av-info"></p></div>
+<section class="pg" id="retours">
+  <h2>Donner mon avis</h2>
+
+  <div class="card" style="padding:25px;">
+    <form id="feedback-form" style="display:flex;flex-direction:column;gap:18px;">
+
+      <input id="feedback-pseudo"
+        type="text"
+        placeholder="Ton pseudo (facultatif)"
+        style="padding:15px;border-radius:10px;">
+
+      <textarea id="feedback-message"
+        placeholder="Partage ton avis sur Rouge & Bleu..."
+        required
+        style="padding:15px;min-height:150px;border-radius:10px;"></textarea>
+
+      <button type="submit" style="padding:15px;border-radius:10px;">
+        Envoyer mon avis
+      </button>
+
+      <p id="feedback-status"></p>
+    </form>
+  </div>
+</section>
 </main>
 <script src="config.js"></script>
 <script>
