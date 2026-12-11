@@ -852,5 +852,16 @@ function tick(){var s=Math.max(0,Math.floor((KO-Date.now())/1000)),v=[[Math.floo
 tick();setInterval(tick,1000);
 sdDraw();prDraw();prRank();
 </script>
+<section id="retours" style="display:block!important;padding:25px 16px;max-width:860px;margin:30px auto;">
+  <h2>Donner mon avis</h2>
+  <div class="card" style="padding:25px;">
+    <form id="feedback-form" style="display:flex;flex-direction:column;gap:18px;">
+      <input id="feedback-pseudo" type="text" placeholder="Ton pseudo (facultatif)" style="padding:15px;border-radius:10px;">
+      <textarea id="feedback-message" placeholder="Partage ton avis sur Rouge & Bleu..." required style="padding:15px;min-height:150px;"></textarea>
+      <button type="submit" style="padding:15px;border-radius:10px;">Envoyer mon avis</button>
+      <p id="feedback-status"></p>
+    </form>
+  </div>
+</section>
 </body>
 </html>
