@@ -789,7 +789,18 @@ pk.innerHTML='<p><b>Poste n°'+(PSEL+1)+'</b></p>'+(PS.sl[PSEL]?'<button class="
 pk.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){PS.sl[PSEL]=b.dataset.n;PSEL=-1;sdDraw()}})}
 $("sd-ok").onclick=function(){var m=$("sd-msg");if(PS.sl.some(function(x){return !x})){m.textContent="Il faut placer 11 joueurs.";return}
 if(!PDB||!PID){m.textContent="Ta composition est prête, mais l’enregistrement n’est pas disponible pour le moment.";return}
-PDB.doc("lineups/"+PID).set({f:PS.f,p:PS.sl.slice(),t:Date.now()}).then(function(){m.textContent="Ta composition est enregistrée."}).catch(function(){m.textContent="Enregistrement impossible pour le moment."})};
+supabaseClient.from("lineup").insert({
+  pseudo: "Anonyme",
+  formation: PS.f,
+  joueurs: PS.sl.slice()
+}).then(function(res){
+  if(res.error){
+    m.textContent="Enregistrement impossible pour le moment.";
+    console.error(res.error);
+  } else {
+    m.textContent="Ta composition est enregistrée.";
+  }
+});  
 $("sd-clr").onclick=function(){PS.sl=["","","","","","","","","","",""];PSEL=-1;$("sd-msg").textContent="";sdDraw()};
 function topK(o,k){return Object.keys(o).sort(function(a,b){return o[b]-o[a]}).slice(0,k)}
 function addRow(o,a,b){var r=document.createElement("div"),x=document.createElement("span"),y=document.createElement("span");r.className="row";x.textContent=a;y.className="sc";y.textContent=b;r.append(x,y);o.append(r)}
