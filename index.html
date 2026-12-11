@@ -491,7 +491,7 @@ header .pdp{position:absolute;top:7px;right:8px;width:82px;height:auto;color:var
 </main>
 <script src="config.js"></script>
 <script>
-var P=[["accueil","Accueil"],["matchs","Matchs"],["classements","Classements"],["effectif","Effectif"],["mercato","Mercato"],["palmares","Palmarès"],["jeunes","Jeunes"],["histoire","Histoire"],["legendes","Légendes"],["jeux","Jeux"],["sondage","Sondage"],["pronos","Pronostics"],["billets","Places"],["maillots","Maillots"],["retours","Donner mon avis"]];
+var P=[["accueil","Accueil"],["matchs","Matchs"],["classements","Classements"],["effectif","Effectif"],["mercato","Mercato"],["palmares","Palmarès"],["jeunes","Jeunes"],["histoire","Histoire"],["legendes","Légendes"],["jeux","Jeux"],["sondage","Sondage"],["pronos","Pronostics"],["billets","Places"],["maillots","Maillots"]];
 var $=function(i){return document.getElementById(i)};
 $("nav").innerHTML=P.map(function(p){return '<a href="#'+p[0]+'" data-p="'+p[0]+'">'+p[1]+'</a>'}).join("");
 function route(){var h=location.hash.slice(1);if(!P.some(function(p){return p[0]===h}))h="accueil";
