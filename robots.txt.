@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://doxbalpp-coder.github.io/Rouge-et-bleu/sitemap.xml
