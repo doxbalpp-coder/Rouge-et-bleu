@@ -792,8 +792,17 @@ function lvDraw(){var o=$("lv-c");o.textContent="";LGC.forEach(function(n){var b
 $("lv-o").oninput=function(){if(this.value)LVSEL="";lvDraw()};
 $("lv-go").onclick=function(){var m=$("lv-msg"),c=LVSEL||lvNorm($("lv-o").value);
 if(c.length<2){m.textContent="Choisis un joueur dans la liste ou écris un nom.";return}
-if(!PDB||!PID){m.textContent="Ton vote est prêt, mais l’enregistrement n’est pas disponible pour le moment.";return}
-PDB.doc("votes/"+PID).set({c:c,t:Date.now()}).then(function(){m.textContent="Ton vote pour "+c+" est enregistré. Tu peux le changer quand tu veux."}).catch(function(){m.textContent="Enregistrement impossible pour le moment."})};
+supabaseClient
+.from("votes_legendes")
+.insert([{joueur: c}])
+.then(function({error}){
+  if(error){
+    m.textContent="Enregistrement impossible pour le moment.";
+  } else {
+    m.textContent="Ton vote pour "+c+" est enregistré.";
+  }
+});
+};
 function lvRes(){var o=$("lv-res");o.textContent="";if(!PDB||!PID){o.textContent="Les votes des supporters ne sont pas disponibles pour le moment.";return}
 var cnt={},lab={},n=0;LV.forEach(function(d){if(!d||typeof d.c!=="string")return;var c=lvNorm(d.c);if(c.length<2)return;var k=lvKey(c);n++;cnt[k]=(cnt[k]||0)+1;if(!lab[k])lab[k]=c});
 if(!n){o.textContent="Aucun vote pour l’instant, sois le premier.";return}
