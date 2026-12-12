@@ -252,8 +252,8 @@ header .pdp{position:absolute;top:7px;right:8px;width:82px;height:auto;color:var
 <div class="hero">
 <h1>Double champion d’Europe.</h1>
 <p id="nm">Prochain match</p>
-<div style="font:400 clamp(30px,9vw,46px)/1.1 Anton,Impact,sans-serif;margin-top:6px">Finale de la Coupe intercontinentale</div>
-<p>PSG – Palmeiras ou Mamelodi Sundowns (réponse ce soir) · mercredi 16 décembre · 17h00 · Stade Ahmad-bin-Ali, Al-Rayyan (Qatar)</p>
+<div style="font:400 clamp(30px,9vw,46px)/1.1 Anton,Impact,sans-serif;margin-top:6px">PSG – Mamelodi Sundowns</div>
+<p>Finale de la Coupe intercontinentale · mercredi 16 décembre · 17h00 · Stade Ahmad-bin-Ali, Al-Rayyan (Qatar)</p>
 <div class="cd" id="cd"></div>
 </div>
 <div class="card"><b>Venir au Parc ou porter les couleurs</b><br><a class="btn" href="#billets">Prendre des places</a><a class="btn" href="#maillots">Voir les maillots</a></div>
@@ -894,17 +894,7 @@ function tick(){var s=Math.max(0,Math.floor((KO-Date.now())/1000)),v=[[Math.floo
 tick();setInterval(tick,1000);
 sdDraw();prDraw();prRank();
 </script>
-<section id="retours" style="display:block!important;padding:25px 16px;max-width:860px;margin:30px auto;">
-  <h2>Donner mon avis</h2>
-  <div class="card" style="padding:25px;">
-    <form id="feedback-form" style="display:flex;flex-direction:column;gap:18px;">
-      <input id="feedback-pseudo" type="text" placeholder="Ton pseudo (facultatif)" style="padding:15px;border-radius:10px;">
-      <textarea id="feedback-message" placeholder="Partage ton avis sur Rouge & Bleu..." required style="padding:15px;min-height:150px;"></textarea>
-      <button type="submit" style="padding:15px;border-radius:10px;">Envoyer mon avis</button>
-      <p id="feedback-status"></p>
-    </form>
-  </div>
-</section><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const supabaseClient = window.supabase.createClient(
@@ -941,6 +931,120 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+</script>
+<section id="rb-live" style="display:none;max-width:850px;margin:25px auto;padding:20px;background:#001a33;color:white;border-radius:16px;text-align:center;">
+  <div style="color:#ff4545;font-weight:bold;letter-spacing:2px;">● EN DIRECT</div>
+  <h2 style="margin:15px 0;">LIGUE 1</h2>
+
+  <div style="display:flex;justify-content:space-around;align-items:center;gap:10px;">
+    <div>
+      <strong>PSG</strong>
+      <div style="font-size:38px;font-weight:bold;" id="rb-home">0</div>
+    </div>
+    <div>
+      <div id="rb-clock" style="font-size:25px;font-weight:bold;">00'</div>
+      <div style="font-size:12px;color:#bbb;">SCORE</div>
+    </div>
+    <div>
+      <strong>PARIS FC</strong>
+      <div style="font-size:38px;font-weight:bold;" id="rb-away">0</div>
+    </div>
+  </div>
+
+  <div id="rb-status" style="margin-top:15px;color:#ccc;">Chargement du direct...</div>
+  <div id="rb-events" style="text-align:left;margin-top:20px;"></div>
+</section>
+
+<script>
+(function(){
+  const endpoint = "https://znnyyxytgqulqmakqpop.supabase.co/functions/v1/hyper-responder";
+  const box = document.getElementById("rb-live");
+  const status = document.getElementById("rb-status");
+  const eventsBox = document.getElementById("rb-events");
+
+  if (!box || box.dataset.started) return;
+  box.dataset.started = "1";
+
+  let busy = false;
+  let previousEvents = "";
+
+  async function updateLive(){
+    if (busy) return;
+    busy = true;
+
+    try {
+      const response = await fetch(endpoint);
+      if (!response.ok) throw new Error("Erreur serveur " + response.status);
+
+      const data = await response.json();
+
+      if (!data.found || !data.match) {
+        box.style.display = "none";
+        busy = false;
+        return;
+      }
+
+      const match = data.match;
+      const fixture = match.fixture;
+      const goals = match.goals || {};
+      const statusShort = fixture.status.short;
+
+      box.style.display = "block";
+
+      document.getElementById("rb-home").textContent = goals.home ?? 0;
+      document.getElementById("rb-away").textContent = goals.away ?? 0;
+
+      const elapsed = fixture.status.elapsed;
+      const extra = fixture.status.extra;
+      document.getElementById("rb-clock").textContent =
+        elapsed == null ? "00'" : elapsed + (extra ? "+" + extra : "") + "'";
+
+      if (["FT","AET","PEN"].includes(statusShort)) {
+        status.textContent = "MATCH TERMINÉ";
+      } else if (statusShort === "HT") {
+        status.textContent = "MI-TEMPS";
+      } else {
+        status.textContent = "PSG - PARIS FC";
+      }
+
+      const events = data.events || [];
+      const signature = JSON.stringify(events);
+
+      if (signature !== previousEvents) {
+        previousEvents = signature;
+        eventsBox.innerHTML = "";
+
+        events.forEach(event => {
+          const line = document.createElement("div");
+          line.style.padding = "9px";
+          line.style.borderBottom = "1px solid #ffffff22";
+
+          const minute = event.time?.elapsed ?? "";
+          const extraMinute = event.time?.extra;
+          const time = minute + (extraMinute ? "+" + extraMinute : "") + "'";
+          const detail = event.detail || event.type || "Événement";
+          const player = event.player?.name || "";
+          const assist = event.assist?.name || "";
+
+          line.textContent =
+            time + " — " + detail + " — " + player +
+            (assist ? " (passe : " + assist + ")" : "");
+
+          eventsBox.appendChild(line);
+        });
+      }
+
+    } catch(error) {
+      status.textContent = "Direct temporairement indisponible.";
+      console.error("Rouge & Bleu Live:", error);
+    }
+
+    busy = false;
+  }
+
+  updateLive();
+  setInterval(updateLive, 120000);
+})();
 </script>
 </body>
 </html>
