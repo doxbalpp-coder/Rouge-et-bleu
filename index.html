@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-192.png?v=2">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rouge &amp; Bleu - Fanzine</title>
@@ -215,6 +214,16 @@ header .pdp{position:absolute;top:7px;right:8px;width:82px;height:auto;color:var
 .lub .pl i{width:46px;height:46px;font-size:22px;margin-bottom:4px}
 .lub em{display:block}
 @media(min-width:640px){.lub .pitch{max-width:560px;margin:10px auto}}
+.nt{flex:none;align-self:flex-start;min-width:50px;text-align:center;font:400 22px/1 Anton,Impact,sans-serif;padding:7px 6px;background:var(--navy);color:#fff;border:2px solid var(--fg)}
+.nt.hi{background:var(--blue)}.nt.lo{background:#55627a}
+.nt.or{background:linear-gradient(135deg,#fff3b0 0%,#f2c230 45%,#b8860b 100%);color:#3a2800;border-color:#7a5a00;box-shadow:0 0 0 2px #f2c230,0 0 14px rgba(242,194,48,.75);font-size:26px}
+.rn{align-items:flex-start}.rn>div{flex:1}.rn em{display:block;margin-top:3px}
+.mo{font:400 12px/1 Anton,Impact,sans-serif;letter-spacing:1px;background:#f2c230;color:#3a2800;padding:3px 6px;margin-left:6px;vertical-align:middle}
+.nb .pl i{background:var(--navy);width:44px;height:44px;font-size:21px}
+.nb .pl i.g{background:linear-gradient(135deg,#fff3b0,#f2c230 45%,#b8860b);color:#3a2800;border-color:#fff3b0;box-shadow:0 0 0 3px #f2c230,0 0 16px rgba(242,194,48,.9);width:52px;height:52px;font-size:25px}
+.nb .bn{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.nb .bn span{background:var(--navy);color:#fff;padding:5px 9px;font-size:14px}
+.nb .bn b{font:400 16px Anton,Impact,sans-serif;margin-left:5px}
 #pal .chip{background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:0;margin:3px 5px 3px 0}
 #lv .chip.on{background:var(--red);color:#fff;border-color:var(--red)}
 </style>
@@ -237,21 +246,39 @@ header .pdp{position:absolute;top:7px;right:8px;width:82px;height:auto;color:var
 <main>
 
 <section class="pg" id="accueil">
-<div class="card" style="text-align:center"><div class="mut">Dernier match · Ligue des champions · 6e journée · mardi 8 décembre</div>
-<div style="font:400 clamp(30px,9vw,54px)/1.1 Anton,Impact,sans-serif;margin:8px 0">Aston Villa <span style="color:var(--red)">1 – 1</span> PSG</div>
-<div><b>Buteurs</b><br>35’ Leon Goretzka (Johan Manzambi) · 89’ Willian Pacho (Vitinha)</div></div>
+<div class="card" style="text-align:center"><div class="mut">Dernier match · Ligue 1 · 14e journée · samedi 12 décembre</div>
+<div style="font:400 clamp(30px,9vw,54px)/1.1 Anton,Impact,sans-serif;margin:8px 0">PSG <span style="color:var(--red)">2 – 0</span> Paris FC</div>
+<div><b>Buteurs</b><br>10’ Vitinha (sur penalty)<br>42’ Quentin Ndjantou (Ferran Torres)</div></div>
 <div class="hero">
 <h1>Double champion d’Europe.</h1>
 <p id="nm">Prochain match</p>
-<div style="font:400 clamp(30px,9vw,46px)/1.1 Anton,Impact,sans-serif;margin-top:6px">PSG – Paris FC</div>
-<p>Ligue 1 · samedi 12 décembre · 17h15 · Parc des Princes</p>
+<div style="font:400 clamp(30px,9vw,46px)/1.1 Anton,Impact,sans-serif;margin-top:6px">Finale de la Coupe intercontinentale</div>
+<p>PSG – Palmeiras ou Mamelodi Sundowns (réponse ce soir) · mercredi 16 décembre · 17h00 · Stade Ahmad-bin-Ali, Al-Rayyan (Qatar)</p>
 <div class="cd" id="cd"></div>
 </div>
 <div class="card"><b>Venir au Parc ou porter les couleurs</b><br><a class="btn" href="#billets">Prendre des places</a><a class="btn" href="#maillots">Voir les maillots</a></div>
-<h3>La composition du PSG face au Paris FC</h3>
-<div class="card lub"><em>Samedi 12 décembre à 17h15 au Parc des Princes (14e journée de Ligue 1). Dispositif en 4-3-3, placement des joueurs indicatif.</em><div class="pitch" aria-label="Composition du PSG en 4-3-3"><div class="bx" style="left:25%;right:25%;bottom:3%;height:14%"></div><div class="bx" style="left:25%;right:25%;top:3%;height:14%"></div><div class="pl" style="left:50%;top:88%"><i>39</i>Safonov</div><div class="pl" style="left:85%;top:70%"><i>2</i>Hakimi</div><div class="pl" style="left:62%;top:73%"><i>5</i>Marquinhos</div><div class="pl" style="left:38%;top:73%"><i>51</i>Pacho</div><div class="pl" style="left:15%;top:70%"><i>21</i>Hernandez</div><div class="pl" style="left:75%;top:50%"><i>33</i>Zaïre-Emery</div><div class="pl" style="left:50%;top:54%"><i>17</i>Vitinha</div><div class="pl" style="left:25%;top:50%"><i>27</i>Dro</div><div class="pl" style="left:80%;top:24%"><i>47</i>Ndjantou</div><div class="pl" style="left:50%;top:18%"><i>9</i>Ferran</div><div class="pl" style="left:20%;top:24%"><i>22</i>Godts</div></div><p><b>Remplaçants</b> : Chevalier, Zabarnyi, Boly, Digne, Nuno Mendes, João Neves, Fabián Ruiz, Akliouche, Dembélé.</p>
-<p><b>Absents</b> : Mayulu (suspendu), Doué et Kvaratskhelia (blessés au genou, en rééducation), Longoni (blessé), Beraldo (gêne au mollet droit).</p>
-<p class="mut">Source : YSscores. Composition à recouper avec l’annonce officielle du club.</p></div>
+<h3>Les notes des Parisiens contre le Paris FC</h3>
+<div class="card lub nb"><em>PSG 2 – 0 Paris FC, samedi 12 décembre au Parc des Princes. Ce sont mes notes, sur 10, à partir du déroulé du match et des statistiques publiées. Ce ne sont pas celles de la presse.</em>
+<div class="pitch" aria-label="Notes des joueurs du PSG placés en 4-3-3"><div class="bx" style="left:25%;right:25%;bottom:3%;height:14%"></div><div class="bx" style="left:25%;right:25%;top:3%;height:14%"></div><div class="pl" style="left:50%;top:88%"><i>7</i>Safonov</div><div class="pl" style="left:85%;top:70%"><i>6,5</i>Hakimi</div><div class="pl" style="left:62%;top:73%"><i>7,5</i>Marquinhos</div><div class="pl" style="left:38%;top:73%"><i>7</i>Pacho</div><div class="pl" style="left:15%;top:70%"><i>6,5</i>Hernandez</div><div class="pl" style="left:75%;top:50%"><i>6,5</i>Zaïre-Emery</div><div class="pl" style="left:50%;top:54%"><i>7,5</i>Vitinha</div><div class="pl" style="left:25%;top:50%"><i>5,5</i>Dro</div><div class="pl" style="left:80%;top:24%"><i class="g">8,5</i>Ndjantou</div><div class="pl" style="left:50%;top:18%"><i>6,5</i>Ferran</div><div class="pl" style="left:20%;top:24%"><i>6</i>Godts</div></div><p><b>Entrants</b></p><div class="bn"><span>Dembélé<b>6</b></span><span>Nuno Mendes<b>6,5</b></span><span>Ruiz<b>6,5</b></span><span>Akliouche<b>6</b></span></div>
+<h3 style="margin:14px 0 4px">Le détail des notes</h3>
+<div class="row rn"><span class="nt or">8,5</span><div><b>Quentin Ndjantou</b><span class="mo">HOMME DU MATCH</span><em>Il a tout fait : une barre à la 35e, puis le but du break à la 42e en profitant d’une mauvaise relance d’Otávio et d’un échange avec Ferran. Des accélérations et des dribbles (2 réussis sur 3), 90 % de passes réussies, et une première période excellente. Sorti à la 63e. Il n’est pas à 9 parce qu’il n’a joué que 63 minutes.</em></div></div>
+<h3 style="margin:14px 0 4px">Les titulaires</h3>
+<div class="row rn"><span class="nt ">7</span><div><b>Matvey Safonov</b><em>Peu sollicité mais net : vigilant devant Kebbal avant la pause, vainqueur de son duel face à Ikoné dans le dernier quart d’heure. Il garde sa cage inviolée, mais le match ne lui a pas demandé plus.</em></div></div>
+<div class="row rn"><span class="nt ">6,5</span><div><b>Achraf Hakimi</b><em>Très actif sur le côté droit, il a été une source régulière de danger et aurait pu marquer, mais Trapp l’a repoussé. Il perd un demi-point parce qu’il manque le dernier geste.</em></div></div>
+<div class="row rn"><span class="nt hi">7,5</span><div><b>Marquinhos</b><em>Capitaine solide : dominant dans les airs quand le Paris FC a poussé avant la pause, 75 passes réussies sur 77 (97 %) et 4 ballons récupérés selon Befoot. Le Paris FC n’a jamais vraiment mis la défense en danger.</em></div></div>
+<div class="row rn"><span class="nt ">7</span><div><b>Willian Pacho</b><em>61 passes réussies sur 64 (95 %), de nombreuses interventions et dégagements pour protéger Safonov. Un match de patron, mais sans geste décisif.</em></div></div>
+<div class="row rn"><span class="nt ">6,5</span><div><b>Lucas Hernandez</b><em>Match appliqué à gauche, avec quelques initiatives offensives. Rien à lui reprocher, mais peu d’impact avant d’être remplacé à la 63e.</em></div></div>
+<div class="row rn"><span class="nt lo">5,5</span><div><b>Dro Fernández</b><em>Le moins en vue des titulaires : prestation discrète, il n’a pas toujours trouvé les bonnes transmissions. Remplacé à la 69e.</em></div></div>
+<div class="row rn"><span class="nt hi">7,5</span><div><b>Vitinha</b><em>Le métronome : il a dicté le tempo (89 % de passes réussies) et a été proche du doublé après la pause. Son premier penalty est repoussé par Trapp, qui avait un pied hors de sa ligne : il le retire et marque (10e). Je lui retire un demi-point pour ce premier raté, mais il a gardé son sang-froid. Sorti à la 76e.</em></div></div>
+<div class="row rn"><span class="nt ">6,5</span><div><b>Warren Zaïre-Emery</b><em>Match sobre, sans fait marquant, mais propre dans les transmissions, notamment sur une occasion de Fabián Ruiz.</em></div></div>
+<div class="row rn"><span class="nt lo">6</span><div><b>Mika Godts</b><em>Il provoque le penalty de l’ouverture du score : son centre touche la main de Maxime Lopez. Mais des accélérations sans précision dans le dernier geste et, selon Befoot, 8 duels perdus sur 12. La plus faible note de l’attaque.</em></div></div>
+<div class="row rn"><span class="nt ">6,5</span><div><b>Ferran</b><em>Il délivre la passe décisive pour Ndjantou (42e) et a bien lié le jeu. Mais seul au point de penalty à la 32e, il bute sur un arrêt incroyable de Trapp : une occasion de break gâchée, d’où la frustration. Sorti à la 70e.</em></div></div>
+<h3 style="margin:14px 0 4px">Les entrants</h3>
+<div class="row rn"><span class="nt lo">6</span><div><b>Ousmane Dembélé</b><em>Entré à la 63e à la place de Ndjantou, pour environ 27 minutes. Rien de marquant relevé : il n’a pas marqué ni décidé, d’où une note moyenne.</em></div></div>
+<div class="row rn"><span class="nt ">6,5</span><div><b>Nuno Mendes</b><em>Entré à la 63e à la place de Hernandez, pour environ 27 minutes, à son retour de blessure récent. Il a fini le match sans accroc, et le PSG n’a pas encaissé de but.</em></div></div>
+<div class="row rn"><span class="nt ">6,5</span><div><b>Fabián Ruiz</b><em>Entré à la 69e à la place de Dro, pour environ 21 minutes, pour son retour après la blessure à la cuisse. Revenir sans accroc est déjà une bonne chose, et il a eu une occasion.</em></div></div>
+<div class="row rn"><span class="nt lo">6</span><div><b>Maghnes Akliouche</b><em>Entré à la 70e à la place de Ferran, pour environ 20 minutes. Peu d’éléments marquants relevés, note moyenne.</em></div></div>
+<p class="mut">João Neves, entré à la 76e à la place de Vitinha, n’a joué qu’environ 14 minutes : il n’est pas noté. Faits et statistiques : Befoot, VIPSG, Ouest-France, Flashscore.</p></div>
 <h3>L’actualité du club</h3>
 <div class="card">
 <div class="row"><div><img class="lgp" id="lp0" alt="Luis Enrique en conférence de presse avant PSG – Paris FC" style="width:84px"><b>Luis Enrique avant PSG – Paris FC : les points à retenir</b><br><em>En conférence de presse vendredi 11 décembre, le coach a notamment dit :<br>• <b>Le derby :</b> il n’est « pas encore spécial », mais le deviendra. Selon lui, le Paris FC s’est beaucoup amélioré et ce match comptera au classement.<br>• <b>Fabián Ruiz :</b> joueur « fondamental » pour le PSG, il s’est entraîné normalement et sera prêt pour le match.<br>• <b>Coupe intercontinentale :</b> l’équipe a aussi un peu la tête à cette compétition, qu’il juge très motivante.<br>• <b>Aston Villa :</b> en revoyant le match, il l’a trouvé meilleur que prévu malgré des erreurs, et estime le point mérité.<br>• <b>Akliouche :</b> il lui fait confiance, tout en se disant libre de changer des joueurs à la pause.<br>• <b>Thiago Silva :</b> il salue un ancien capitaine très apprécié et espère que son retour motivera le groupe.<br>• <b>Supporters :</b> leur soutien est une source de motivation.<br>• <b>Composition :</b> il n’a pas encore tranché entre reconduire le groupe d’Aston Villa et faire tourner.<br>Sources : Les Titis du PSG, Made in Foot, Footeo, Befoot.</em></div></div>
@@ -285,7 +312,7 @@ header .pdp{position:absolute;top:7px;right:8px;width:82px;height:auto;color:var
 <section class="pg" id="classements">
 <h2>Classements</h2>
 <h3>Ligue 1</h3><div class="tw"><table id="t1"></table></div>
-<p class="mut">Situation au 12 décembre 2026, après Auxerre – Toulouse (1-1), match d’ouverture de la 14e journée : le PSG et les autres équipes ont 13 matchs, Toulouse et Auxerre 14. Source : Maxifoot.</p>
+<p class="mut">Situation au 12 décembre 2026 en fin d’après-midi, après Auxerre – Toulouse (1-1) et PSG – Paris FC (2-0). Les quatre autres matchs de la 14e journée se jouent ce soir : seuls le PSG, le Paris FC, Toulouse et Auxerre ont 14 matchs. Sources : Maxifoot, Sportradar.</p>
 <h3>Ligue des champions (phase de ligue)</h3>
 <div class="tw"><table id="t2"></table></div>
 <p class="mut">Les 8 premiers sont qualifiés pour les huitièmes, les places 9 à 24 jouent les barrages, les 12 derniers sont éliminés. Situation au soir du 9 décembre, après la 6e journée sur 8. Les deux dernières journées se jouent en janvier. Source : Sportradar.</p>
@@ -299,7 +326,7 @@ header .pdp{position:absolute;top:7px;right:8px;width:82px;height:auto;color:var
 <p class="mut" id="cnote"></p>
 <div id="sq"></div>
 <p class="mut">Titu. = titularisations · Passes D. = passes décisives · Clean sheets : gardiens seulement (match sans but encaissé). Minutes hors temps additionnel. Un deuxième jaune compte comme un jaune et un rouge.</p>
-<p class="mut">Statistiques au 9 décembre 2026, après Aston Villa – PSG. Calculées à partir des feuilles de match (Sportradar, CulturePSG, Wikipédia) et de MyFootballFacts pour la Ligue 1 jusqu’à Nice. Elles peuvent différer légèrement d’autres sites.</p></div>
+<p class="mut">Statistiques au 12 décembre 2026, après PSG – Paris FC (2-0). Les minutes du dernier match sont comptées jusqu’à 90 et les cartons n’ont pas été revérifiés pour ce match. Calculées à partir des feuilles de match (Sportradar, CulturePSG, Wikipédia) et de MyFootballFacts pour la Ligue 1 jusqu’à Nice. Elles peuvent différer légèrement d’autres sites.</p></div>
 <div id="e-fem"><p>Une partie de l’effectif féminin du PSG, avec le numéro et le pays quand ils sont connus.</p><div id="sf"></div></div>
 <p class="mut">Situation au 5 décembre 2026. Sources : Foot Mercato, Mercato.fr, FotMob, psg.fr.</p>
 </section>
@@ -517,11 +544,11 @@ addEventListener("hashchange",route);route();
 
 var NX=[["12 déc.","PSG – Paris FC","Ligue 1 · 17h15"],["3 janv.","Lens – PSG","Ligue 1 · 20h45"],["16 janv.","Angers – PSG","Ligue 1 · 17h15"],["20 janv.","Como – PSG","Ligue des champions · 21h00"],["23 janv.","PSG – Auxerre","Ligue 1 · 20h45"],["27 janv.","PSG – Galatasaray","Ligue des champions · 21h00"],["30 janv.","Monaco – PSG","Ligue 1 · 17h15"],["7 févr.","PSG – Marseille","Ligue 1 · 20h45"]];
 var RS=[["4 déc.","Toulouse 0-2 PSG","Ligue 1","w","Victoire à Toulouse, le PSG reste leader avec 32 points."],["28 nov.","PSG 2-0 Lorient","Ligue 1","w","Succès à domicile, les Parisiens enchaînent."],["25 nov.","PSG 2-2 Roma","Ligue des champions","d","Match nul au Parc contre la Roma."],["21 nov.","Nice 2-3 PSG","Ligue 1","w","Victoire à Nice dans un match à rebondissements."],["7 nov.","PSG 1-0 Troyes","Ligue 1","w","Courte victoire contre Troyes."]];
-var RES=[["8 déc.","Aston Villa 1-1 PSG","Ligue des champions","d"],["4 déc.", "Toulouse 0-2 PSG", "Ligue 1", "w"], ["28 nov.", "PSG 2-0 Lorient", "Ligue 1", "w"], ["25 nov.", "PSG 2-2 Roma", "Ligue des champions", "d"], ["21 nov.", "Nice 2-3 PSG", "Ligue 1", "w"], ["7 nov.", "PSG 1-0 Troyes", "Ligue 1", "w"], ["3 nov.", "Villarreal 0-6 PSG", "Ligue des champions", "w"], ["30 oct.", "Le Havre 1-5 PSG", "Ligue 1", "w"], ["26 oct.", "PSG 2-0 Lyon", "Ligue 1", "w"], ["20 oct.", "PSG 4-2 Barcelone", "Ligue des champions", "w"], ["17 oct.", "Strasbourg 1-3 PSG", "Ligue 1", "w"], ["14 oct.", "Manchester City 2-4 PSG", "Ligue des champions", "w"], ["10 oct.", "PSG 3-1 Le Mans", "Ligue 1", "w"], ["20 sept.", "Marseille 1-2 PSG", "Ligue 1", "w"], ["13 sept.", "Brest 0-1 PSG", "Ligue 1", "w"], ["9 sept.", "PSG 6-1 Slovan Bratislava", "Ligue des champions", "w"], ["4 sept.", "PSG 1-2 Monaco", "Ligue 1", "l"], ["28 août", "Lille 2-2 PSG", "Ligue 1", "d"], ["23 août", "Rennes 2-2 PSG", "Ligue 1", "d"], ["16 août", "Lens 1-0 PSG", "Trophée des champions", "l"], ["12 août", "PSG 2-1 Aston Villa", "Supercoupe de l’UEFA", "w"]];
+var RES=[["12 déc.","PSG 2-0 Paris FC","Ligue 1","w"],["8 déc.","Aston Villa 1-1 PSG","Ligue des champions","d"],["4 déc.", "Toulouse 0-2 PSG", "Ligue 1", "w"], ["28 nov.", "PSG 2-0 Lorient", "Ligue 1", "w"], ["25 nov.", "PSG 2-2 Roma", "Ligue des champions", "d"], ["21 nov.", "Nice 2-3 PSG", "Ligue 1", "w"], ["7 nov.", "PSG 1-0 Troyes", "Ligue 1", "w"], ["3 nov.", "Villarreal 0-6 PSG", "Ligue des champions", "w"], ["30 oct.", "Le Havre 1-5 PSG", "Ligue 1", "w"], ["26 oct.", "PSG 2-0 Lyon", "Ligue 1", "w"], ["20 oct.", "PSG 4-2 Barcelone", "Ligue des champions", "w"], ["17 oct.", "Strasbourg 1-3 PSG", "Ligue 1", "w"], ["14 oct.", "Manchester City 2-4 PSG", "Ligue des champions", "w"], ["10 oct.", "PSG 3-1 Le Mans", "Ligue 1", "w"], ["20 sept.", "Marseille 1-2 PSG", "Ligue 1", "w"], ["13 sept.", "Brest 0-1 PSG", "Ligue 1", "w"], ["9 sept.", "PSG 6-1 Slovan Bratislava", "Ligue des champions", "w"], ["4 sept.", "PSG 1-2 Monaco", "Ligue 1", "l"], ["28 août", "Lille 2-2 PSG", "Ligue 1", "d"], ["23 août", "Rennes 2-2 PSG", "Ligue 1", "d"], ["16 août", "Lens 1-0 PSG", "Trophée des champions", "l"], ["12 août", "PSG 2-1 Aston Villa", "Supercoupe de l’UEFA", "w"]];
 $("nx").innerHTML=NX.map(function(m){return '<div class="row"><div><b>'+m[1]+'</b><br><em>'+m[2]+'</em></div><span class="sc">'+m[0]+'</span></div>'}).join("");
 $("rs").innerHTML=RES.map(function(m){return '<div class="row"><div><b>'+m[1]+'</b><br><em>'+m[2]+'</em></div><span class="sc '+m[3]+'">'+m[0]+'</span></div>'}).join("");
 
-var L1=[["Paris SG",10,2,1,32],["Marseille",8,0,5,24],["Paris FC",7,3,3,24],["Lyon",7,2,4,23],["Monaco",6,5,2,23],["Lille",6,4,3,22],["Brest",6,3,4,21],["Nice",6,2,5,20],["Rennes",6,2,5,20],["Lorient",5,4,4,19],["Toulouse",4,6,4,18],["Lens",5,2,6,17],["Le Mans",3,6,4,15],["Strasbourg",4,1,8,13],["Auxerre",3,4,7,13],["Troyes",3,2,8,11],["Angers",2,2,9,8],["Le Havre",1,2,10,5]];
+var L1=[["Paris SG",11,2,1,35],["Marseille",8,0,5,24],["Paris FC",7,3,4,24],["Lyon",7,2,4,23],["Monaco",6,5,2,23],["Lille",6,4,3,22],["Brest",6,3,4,21],["Nice",6,2,5,20],["Rennes",6,2,5,20],["Lorient",5,4,4,19],["Toulouse",4,6,4,18],["Lens",5,2,6,17],["Le Mans",3,6,4,15],["Strasbourg",4,1,8,13],["Auxerre",3,4,7,13],["Troyes",3,2,8,11],["Angers",2,2,9,8],["Le Havre",1,2,10,5]];
 var CL=[["Real Madrid",6,0,0,18],["FC Barcelone",5,0,1,15],["Paris SG",4,2,0,14],["Como",4,1,1,13],["Betis",4,1,1,13],["Dortmund",4,1,1,13],["Liverpool",4,0,2,12],["Sporting",3,2,1,11],["Arsenal",3,2,1,11],["Aston Villa",3,1,2,10],["Man. City",3,1,2,10],["Galatasaray",3,1,2,10],["Inter",3,0,3,9],["Porto",3,0,3,9],["Bruges",3,0,3,9],["Villarreal",3,0,3,9],["Fenerbahçe",2,3,1,9],["Bayern",2,2,2,8],["Atlético",2,2,2,8],["Man. United",2,2,2,8],["Shakhtar",2,1,3,7],["LASK",2,1,3,7],["Stuttgart",2,1,3,7],["Viking",2,1,3,7],["Naples",2,1,3,7],["Leipzig",2,1,3,7],["Lille",2,1,3,7],["Bodø/Glimt",2,1,3,7],["Roma",1,3,2,6],["Lens",2,0,4,6],["PSV",1,2,3,5],["Slavia Prague",1,1,4,4],["AEK Athènes",1,1,4,4],["Feyenoord",1,0,5,3],["Sabah",1,0,5,3],["Slovan Bratislava",0,0,6,0]];
 function tab(id,d,cut){$(id).innerHTML='<tr><th>#</th><th>Équipe</th><th>J</th><th>V</th><th>N</th><th>D</th><th>Pts</th></tr>'+d.map(function(t,i){return '<tr class="'+(t[0]==="Paris SG"?"me ":"")+(cut&&(i===cut||(cut===8&&i===24))?"cut":"")+'"><td>'+(i+1)+'</td><td>'+t[0]+'</td><td>'+(t[1]+t[2]+t[3])+'</td><td>'+t[1]+'</td><td>'+t[2]+'</td><td>'+t[3]+'</td><td>'+t[4]+'</td></tr>'}).join("")}
 var YL=[["Villarreal",5,1,0,16],["Atlético de Madrid",5,1,0,16],["Porto",5,0,1,15],["Real Madrid",4,2,0,14],["Roma",4,1,1,13],["Bruges",4,1,1,13],["Slavia Prague",4,1,1,13],["Feyenoord",4,0,2,12],["Lens",4,0,2,12],["Viking",4,0,2,12],["Betis",3,2,1,11],["LASK",3,1,2,10],["PSV",3,1,2,10],["Man. City",3,1,2,10],["FC Barcelone",2,2,2,8],["Stuttgart",2,2,2,8],["Man. United",2,2,2,8],["Paris SG",2,2,2,8],["Liverpool",2,2,2,8],["Bayern",2,2,2,8],["Lille",2,2,2,8],["Arsenal",2,2,2,8],["Sporting",2,2,2,8],["Dortmund",2,1,3,7],["AEK Athènes",1,4,1,7],["Inter",2,1,3,7],["Galatasaray",1,3,2,6],["Aston Villa",1,2,3,5],["Como",1,2,3,5],["Shakhtar",1,1,4,4],["Slovan Bratislava",1,1,4,4],["Naples",1,0,5,3],["Bodø/Glimt",1,0,5,3],["Leipzig",0,1,5,1],["Fenerbahçe",0,0,6,0],["Sabah",0,0,6,0]];
@@ -738,7 +765,7 @@ var IMG=["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAg
 var MO=[["📸","2025","la joie du capitaine et du vice capitaine du PSG lors du triomphe en 2025","",2,"Deux joueurs du PSG qui célèbrent ensemble, ému et souriant","50% 30%"],["📸","2025","La Coupe intercontinentale","Safonov porté en triomphe après la victoire contre Flamengo.",8,"Un gardien de but porté en triomphe par ses coéquipiers","50% 15%"],["📸","2025","Le Ballon d’Or de Dembélé","Un Parisien au sommet du football mondial.",6,"Un joueur embrasse le Ballon d’Or","50% 30%"],["📸","22 janvier 2025","PSG 4-2 Manchester City","Menés 2-0, les Parisiens renversent City : Dembélé, Barcola, Neves et Ramos. Le début d’une belle histoire de Luis Enrique avec le PSG.",7,"Un joueur du PSG qui célèbre un but sous la pluie, au Parc des Princes","50% 25%"],["📸","12 août 2020","Choupo-Moting sauve Paris","Mené jusqu’à la 90e, le PSG s’en sort à Lisbonne : Marquinhos égalise, puis Choupo-Moting offre la victoire (2-1) à la 90e+3, face à l’Atalanta. Première demi-finale depuis 1995.",3,"Un joueur du PSG qui frappe face à l’Atalanta en Ligue des champions 2020","50% 50%"],["📸","2017","L’arrivée de Neymar","222 millions d’euros, le transfert le plus cher de l’histoire.",5,"Un joueur présente son maillot floqué Neymar Jr au Parc des Princes","50% 15%"],["📸","2012","Zlatan débarque","Ibrahimović signe au PSG, la star arrive à Paris.",4,"Un joueur présente son maillot floqué Ibrahimović devant la tour Eiffel","50% 20%"],["📸","2008","Diané sauve Paris","Son doublé contre Sochaux, lors de la dernière journée, maintient le PSG en Ligue 1.",0,"Un joueur du PSG embrasse son maillot pour célébrer un but","50% 15%"],["📸","Années 90","Front contre front","Ravanelli face à Fournier, un PSG–OM sous haute tension.",1,"Deux joueurs front contre front lors d’un PSG–OM, entourés de joueurs marseillais","50% 40%"]];
 $("mom").innerHTML=MO.map(function(m){var ph='<div class="ph pic"><img src="'+IMG[m[4]]+'" alt="'+m[5]+'" style="object-position:'+m[6]+'"></div>';return '<div class="card mo">'+ph+'<div class="tx"><span class="yr">'+m[1]+'</span><br><b>'+m[2]+'</b>'+(m[3]?'<br><span class="mut">'+m[3]+'</span>':'')+'</div></div>'}).join("");
 function lst(id,g){$(id).innerHTML=g.map(function(x){return '<h3>'+x[0]+'</h3><div class="card">'+x[1].map(function(p){return '<div class="row"><div><span class="num">'+(p[0]||"–")+'</span><b>'+p[1]+'</b></div><span class="mut">'+(p[2]||"–")+'</span></div>'}).join("")+'</div>'}).join("")}
-var ST={"Matvey Safonov":{"l1":[13,13,0,0,5,0,0,1170],"ldc":[6,6,0,0,1,0,0,540],"tot":[21,21,0,0,6,0,0,1890]},"Lucas Chevalier":{"l1":[0,0,0,0,0,0,0,0],"ldc":[0,0,0,0,0,0,0,0],"tot":[0,0,0,0,0,0,0,0]},"Alessandro Longoni":{"l1":[0,0,0,0,0,0,0,0],"ldc":[0,0,0,0,0,0,0,0],"tot":[0,0,0,0,0,0,0,0]},"Achraf Hakimi":{"l1":[10,9,3,3,0,0,0,749],"ldc":[6,6,0,1,0,0,0,498],"tot":[18,17,3,4,0,1,0,1427]},"Marquinhos":{"l1":[8,7,3,0,0,1,0,631],"ldc":[2,2,0,0,0,0,0,149],"tot":[11,10,3,0,0,1,0,870]},"Lucas Hernández":{"l1":[10,7,0,0,0,1,0,672],"ldc":[6,2,1,0,0,0,0,227],"tot":[17,9,1,0,0,1,0,914]},"Nuno Mendes":{"l1":[5,4,0,1,0,1,0,314],"ldc":[4,4,0,0,0,0,0,287],"tot":[11,9,0,1,0,1,1,703]},"Willian Pacho":{"l1":[10,8,0,0,0,0,0,759],"ldc":[6,6,1,1,0,1,0,514],"tot":[18,16,1,1,0,1,0,1453]},"Lucas Digne":{"l1":[5,3,0,0,0,0,0,216],"ldc":[1,0,0,0,0,0,0,26],"tot":[7,4,0,0,0,0,0,302]},"Illia Zabarnyi":{"l1":[7,7,2,0,0,1,0,630],"ldc":[5,4,1,0,0,0,0,391],"tot":[13,12,3,0,0,1,0,1111]},"Lucas Beraldo":{"l1":[10,3,1,0,0,1,0,280],"ldc":[3,0,0,0,0,0,0,39],"tot":[15,4,1,0,0,1,0,381]},"David Boly":{"l1":[1,0,0,0,0,0,0,19],"ldc":[1,0,1,0,0,0,0,16],"tot":[2,0,1,0,0,0,0,35]},"Vitinha":{"l1":[11,9,1,1,0,2,0,829],"ldc":[6,6,2,2,0,1,0,524],"tot":[19,17,3,3,0,3,0,1533]},"Warren Zaïre-Emery":{"l1":[13,12,0,1,0,0,0,1018],"ldc":[4,2,0,1,0,1,0,217],"tot":[19,16,0,2,0,1,0,1407]},"João Neves":{"l1":[10,9,0,0,0,0,0,708],"ldc":[5,4,1,2,0,0,0,363],"tot":[16,14,1,2,0,0,0,1146]},"Fabián Ruiz":{"l1":[9,6,0,2,0,1,0,592],"ldc":[5,5,4,1,0,0,0,444],"tot":[16,11,4,3,0,2,0,1081]},"Dro Fernández":{"l1":[9,4,0,1,0,1,0,322],"ldc":[1,1,0,0,0,0,0,90],"tot":[11,5,0,1,0,1,0,420]},"Maghnes Akliouche":{"l1":[12,7,1,0,0,1,0,665],"ldc":[6,5,1,3,0,0,0,382],"tot":[20,14,2,3,0,1,0,1153]},"Senny Mayulu":{"l1":[7,5,4,2,0,1,1,419],"ldc":[5,3,1,1,0,0,0,226],"tot":[14,8,5,3,0,1,1,668]},"Ousmane Dembélé":{"l1":[8,5,2,3,0,0,0,402],"ldc":[5,4,4,3,0,0,0,265],"tot":[15,9,6,7,0,0,0,741]},"Désiré Doué":{"l1":[10,7,2,1,0,0,0,571],"ldc":[3,3,3,2,0,0,0,218],"tot":[15,12,6,4,0,1,0,966]},"Khvicha Kvaratskhelia":{"l1":[7,5,1,1,0,0,0,378],"ldc":[2,1,0,0,0,0,0,83],"tot":[11,8,2,1,0,0,0,619]},"Ferran Torres":{"l1":[13,8,6,1,0,0,0,798],"ldc":[6,2,3,0,0,0,0,290],"tot":[19,10,9,1,0,0,0,1088]},"Mika Godts":{"l1":[12,5,2,3,0,0,0,557],"ldc":[4,0,0,0,0,0,0,108],"tot":[16,5,2,3,0,0,0,665]},"Quentin Ndjantou":{"l1":[4,0,0,1,0,1,0,58],"ldc":[3,0,0,0,0,0,0,43],"tot":[7,0,0,1,0,1,0,101]}};
+var ST={"Matvey Safonov":{"l1":[14,14,0,0,6,0,0,1260],"ldc":[6,6,0,0,1,0,0,540],"tot":[22,22,0,0,7,0,0,1980]},"Lucas Chevalier":{"l1":[0,0,0,0,0,0,0,0],"ldc":[0,0,0,0,0,0,0,0],"tot":[0,0,0,0,0,0,0,0]},"Alessandro Longoni":{"l1":[0,0,0,0,0,0,0,0],"ldc":[0,0,0,0,0,0,0,0],"tot":[0,0,0,0,0,0,0,0]},"Achraf Hakimi":{"l1":[11,10,3,3,0,0,0,839],"ldc":[6,6,0,1,0,0,0,498],"tot":[19,18,3,4,0,1,0,1517]},"Marquinhos":{"l1":[9,8,3,0,0,1,0,721],"ldc":[2,2,0,0,0,0,0,149],"tot":[12,11,3,0,0,1,0,960]},"Lucas Hernández":{"l1":[11,8,0,0,0,1,0,735],"ldc":[6,2,1,0,0,0,0,227],"tot":[18,10,1,0,0,1,0,977]},"Nuno Mendes":{"l1":[6,4,0,1,0,1,0,341],"ldc":[4,4,0,0,0,0,0,287],"tot":[12,9,0,1,0,1,1,730]},"Willian Pacho":{"l1":[11,9,0,0,0,0,0,849],"ldc":[6,6,1,1,0,1,0,514],"tot":[19,17,1,1,0,1,0,1543]},"Lucas Digne":{"l1":[5,3,0,0,0,0,0,216],"ldc":[1,0,0,0,0,0,0,26],"tot":[7,4,0,0,0,0,0,302]},"Illia Zabarnyi":{"l1":[7,7,2,0,0,1,0,630],"ldc":[5,4,1,0,0,0,0,391],"tot":[13,12,3,0,0,1,0,1111]},"Lucas Beraldo":{"l1":[10,3,1,0,0,1,0,280],"ldc":[3,0,0,0,0,0,0,39],"tot":[15,4,1,0,0,1,0,381]},"David Boly":{"l1":[1,0,0,0,0,0,0,19],"ldc":[1,0,1,0,0,0,0,16],"tot":[2,0,1,0,0,0,0,35]},"Vitinha":{"l1":[12,10,2,1,0,2,0,905],"ldc":[6,6,2,2,0,1,0,524],"tot":[20,18,4,3,0,3,0,1609]},"Warren Zaïre-Emery":{"l1":[14,13,0,1,0,0,0,1108],"ldc":[4,2,0,1,0,1,0,217],"tot":[20,17,0,2,0,1,0,1497]},"João Neves":{"l1":[11,9,0,0,0,0,0,722],"ldc":[5,4,1,2,0,0,0,363],"tot":[17,14,1,2,0,0,0,1160]},"Fabián Ruiz":{"l1":[10,6,0,2,0,1,0,613],"ldc":[5,5,4,1,0,0,0,444],"tot":[17,11,4,3,0,2,0,1102]},"Dro Fernández":{"l1":[10,5,0,1,0,1,0,391],"ldc":[1,1,0,0,0,0,0,90],"tot":[12,6,0,1,0,1,0,489]},"Maghnes Akliouche":{"l1":[13,7,1,0,0,1,0,685],"ldc":[6,5,1,3,0,0,0,382],"tot":[21,14,2,3,0,1,0,1173]},"Senny Mayulu":{"l1":[7,5,4,2,0,1,1,419],"ldc":[5,3,1,1,0,0,0,226],"tot":[14,8,5,3,0,1,1,668]},"Ousmane Dembélé":{"l1":[9,5,2,3,0,0,0,429],"ldc":[5,4,4,3,0,0,0,265],"tot":[16,9,6,7,0,0,0,768]},"Désiré Doué":{"l1":[10,7,2,1,0,0,0,571],"ldc":[3,3,3,2,0,0,0,218],"tot":[15,12,6,4,0,1,0,966]},"Khvicha Kvaratskhelia":{"l1":[7,5,1,1,0,0,0,378],"ldc":[2,1,0,0,0,0,0,83],"tot":[11,8,2,1,0,0,0,619]},"Ferran Torres":{"l1":[14,9,6,2,0,0,0,868],"ldc":[6,2,3,0,0,0,0,290],"tot":[20,11,9,2,0,0,0,1158]},"Mika Godts":{"l1":[13,6,2,3,0,0,0,647],"ldc":[4,0,0,0,0,0,0,108],"tot":[17,6,2,3,0,0,0,755]},"Quentin Ndjantou":{"l1":[5,1,1,1,0,1,0,121],"ldc":[3,0,0,0,0,0,0,43],"tot":[8,1,1,1,0,1,0,164]}};
 var CN={ldc:"Ligue des champions",l1:"Ligue 1",tot:"Toutes compétitions"};
 var CNOTE={ldc:"phase de ligue, 6 matchs sur 8 joués.",l1:"13 journées jouées sur 34.",tot:"Ligue 1, Ligue des champions, Supercoupe de l’UEFA et Trophée des champions."};
 function fmtN(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
@@ -807,7 +834,7 @@ if(!n){o.textContent="Aucun vote pour l’instant, sois le premier.";return}
 addT(o,n+" vote"+(n>1?"s":""));topK(cnt,5).forEach(function(k){addRow(o,lab[k],Math.round(cnt[k]*100/n)+" %")})}
 lvDraw();
 var PFC=["Pablo Pagis","Moses Simon","Ilan Kebbal","Luca Koleosho","Jonathan Ikoné","Lassine Sinayoko","Jean-Philippe Krasso","Omar Sissoko","Maxime Lopez","Pierre Lees-Melou","Adama Camara","Patrick Zabi","Rudy Matondo","Vincent Marchetti","Diego Coppola","Otávio","Moustapha Mbow","Samir Chergui","Yoan Koré","Nhoa Sangui","Thibault De Smet","Tuomas Ollila","Emmanuel Mbemba","Hamari Traoré","Kevin Trapp","Obed Nkambadio"];
-var MID="pfc1",RES=null;
+var MID="pfc1",RES={a:2,b:0,psg:["Vitinha","Quentin Ndjantou"],opp:[]};
 function pGet(d){if(!d||typeof d!=="object")return null;var g=d.g&&d.g[MID]?d.g[MID]:(typeof d.a==="number"?d:null);return g&&typeof g.a==="number"&&typeof g.b==="number"&&g.a>=0&&g.a<=9&&g.b>=0&&g.b<=9?g:null}
 function pPts(g){if(!RES||!g)return null;var p=0,ex=g.a===RES.a&&g.b===RES.b;
 if(ex)p+=5;else if(Math.sign(g.a-g.b)===Math.sign(RES.a-RES.b))p+=2;
@@ -862,7 +889,7 @@ L.slice(0,10).forEach(function(x,i){addRow(o,(i+1)+". "+x.n+(x.x?" (score exact)
 if(PDB&&PID){PDB.collection("lineups").onSnapshot(function(s){LU=s.docs.map(function(x){return x.data()});sdRes()},function(){sdRes()});
 PDB.collection("pronos").onSnapshot(function(s){PR=s.docs.map(function(x){return x.data()});prRes();prRank()},function(){prRes();prRank()});
 PDB.collection("votes").onSnapshot(function(s){LV=s.docs.map(function(x){return x.data()});lvRes()},function(){lvRes()})}}catch(e){}sdRes();prRes();lvRes()})();
-var KO=Date.UTC(2026,11,12,16,15,0);
+var KO=Date.UTC(2026,11,16,16,0,0);
 function tick(){var s=Math.max(0,Math.floor((KO-Date.now())/1000)),v=[[Math.floor(s/86400),"jours"],[Math.floor(s%86400/3600),"heures"],[Math.floor(s%3600/60),"min"],[s%60,"sec"]];$("cd").innerHTML=v.map(function(x){return '<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>'}).join("")}
 tick();setInterval(tick,1000);
 sdDraw();prDraw();prRank();
@@ -914,120 +941,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
-</script>
-<section id="rb-live" style="display:none;max-width:850px;margin:25px auto;padding:20px;background:#001a33;color:white;border-radius:16px;text-align:center;">
-  <div style="color:#ff4545;font-weight:bold;letter-spacing:2px;">● EN DIRECT</div>
-  <h2 style="margin:15px 0;">LIGUE 1</h2>
-
-  <div style="display:flex;justify-content:space-around;align-items:center;gap:10px;">
-    <div>
-      <strong>PSG</strong>
-      <div style="font-size:38px;font-weight:bold;" id="rb-home">0</div>
-    </div>
-    <div>
-      <div id="rb-clock" style="font-size:25px;font-weight:bold;">00'</div>
-      <div style="font-size:12px;color:#bbb;">SCORE</div>
-    </div>
-    <div>
-      <strong>PARIS FC</strong>
-      <div style="font-size:38px;font-weight:bold;" id="rb-away">0</div>
-    </div>
-  </div>
-
-  <div id="rb-status" style="margin-top:15px;color:#ccc;">Chargement du direct...</div>
-  <div id="rb-events" style="text-align:left;margin-top:20px;"></div>
-</section>
-
-<script>
-(function(){
-  const endpoint = "https://znnyyxytgqulqmakqpop.supabase.co/functions/v1/hyper-responder";
-  const box = document.getElementById("rb-live");
-  const status = document.getElementById("rb-status");
-  const eventsBox = document.getElementById("rb-events");
-
-  if (!box || box.dataset.started) return;
-  box.dataset.started = "1";
-
-  let busy = false;
-  let previousEvents = "";
-
-  async function updateLive(){
-    if (busy) return;
-    busy = true;
-
-    try {
-      const response = await fetch(endpoint);
-      if (!response.ok) throw new Error("Erreur serveur " + response.status);
-
-      const data = await response.json();
-
-      if (!data.found || !data.match) {
-        box.style.display = "none";
-        busy = false;
-        return;
-      }
-
-      const match = data.match;
-      const fixture = match.fixture;
-      const goals = match.goals || {};
-      const statusShort = fixture.status.short;
-
-      box.style.display = "block";
-
-      document.getElementById("rb-home").textContent = goals.home ?? 0;
-      document.getElementById("rb-away").textContent = goals.away ?? 0;
-
-      const elapsed = fixture.status.elapsed;
-      const extra = fixture.status.extra;
-      document.getElementById("rb-clock").textContent =
-        elapsed == null ? "00'" : elapsed + (extra ? "+" + extra : "") + "'";
-
-      if (["FT","AET","PEN"].includes(statusShort)) {
-        status.textContent = "MATCH TERMINÉ";
-      } else if (statusShort === "HT") {
-        status.textContent = "MI-TEMPS";
-      } else {
-        status.textContent = "PSG - PARIS FC";
-      }
-
-      const events = data.events || [];
-      const signature = JSON.stringify(events);
-
-      if (signature !== previousEvents) {
-        previousEvents = signature;
-        eventsBox.innerHTML = "";
-
-        events.forEach(event => {
-          const line = document.createElement("div");
-          line.style.padding = "9px";
-          line.style.borderBottom = "1px solid #ffffff22";
-
-          const minute = event.time?.elapsed ?? "";
-          const extraMinute = event.time?.extra;
-          const time = minute + (extraMinute ? "+" + extraMinute : "") + "'";
-          const detail = event.detail || event.type || "Événement";
-          const player = event.player?.name || "";
-          const assist = event.assist?.name || "";
-
-          line.textContent =
-            time + " — " + detail + " — " + player +
-            (assist ? " (passe : " + assist + ")" : "");
-
-          eventsBox.appendChild(line);
-        });
-      }
-
-    } catch(error) {
-      status.textContent = "Direct temporairement indisponible.";
-      console.error("Rouge & Bleu Live:", error);
-    }
-
-    busy = false;
-  }
-
-  updateLive();
-  setInterval(updateLive, 120000);
-})();
 </script>
 </body>
 </html>
