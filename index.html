@@ -1873,17 +1873,7 @@ new MutationObserver(function(ms){ms.forEach(function(m){
  else m.addedNodes.forEach(doNode)})}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
 })();
 </script>
-<section id="retours" style="display:block!important;padding:25px 16px;max-width:860px;margin:30px auto;">
-  <h2>Donner mon avis</h2>
-  <div class="card" style="padding:25px;">
-    <form id="feedback-form" style="display:flex;flex-direction:column;gap:18px;">
-      <input id="feedback-pseudo" type="text" placeholder="Ton pseudo (facultatif)" style="padding:15px;border-radius:10px;">
-      <textarea id="feedback-message" placeholder="Partage ton avis sur Rouge & Bleu..." required style="padding:15px;min-height:150px;"></textarea>
-      <button type="submit" style="padding:15px;border-radius:10px;">Envoyer mon avis</button>
-      <p id="feedback-status"></p>
-    </form>
-  </div>
-</section><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const supabaseClient = window.supabase.createClient(
@@ -1920,6 +1910,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
-</script>
+</script><section id="retours" style="display:block!important;padding:25px 16px;max-width:860px;margin:30px auto;">
+  <h2>Donner mon avis</h2>
+  <div class="card" style="padding:25px;">
+    <form id="feedback-form" style="display:flex;flex-direction:column;gap:18px;">
+      <input id="feedback-pseudo" type="text" placeholder="Ton pseudo (facultatif)" style="padding:15px;border-radius:10px;">
+      <textarea id="feedback-message" placeholder="Partage ton avis sur Rouge & Bleu..." required style="padding:15px;min-height:150px;"></textarea>
+      <button type="submit" style="padding:15px;border-radius:10px;">Envoyer mon avis</button>
+      <p id="feedback-status"></p>
+    </form>
+  </div>
+</section>
 </body>
 </html>
